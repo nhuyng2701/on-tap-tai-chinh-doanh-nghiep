@@ -16,4 +16,8 @@ Ghi lại để tiếp tục nếu phiên làm việc bị gián đoạn (hết 
 - [x] app.js, index.html, sw.js, manifest
 - [x] Launcher.cs, Setup.cs, build.bat (distOnTapTCDN-Setup.exe)
 - [x] Thử trên trình duyệt (desktop, iPhone, tối, PDF, upload, AI retry giả lập)
-- [ ] GitHub repo, Pages, Release
+- [x] GitHub repo, Pages (gh-pages), Release v1.0.0 (OnTapTCDN-Setup.exe)
+
+## Cập nhật sau này
+- Sửa nội dung trong app/ → tăng VERSION trong app/sw.js → commit, push → chạy srcpublish-web.bat.
+- Bản Windows: srcbuild.bat → `gh release create vX.Y.Z distOnTapTCDN-Setup.exe`.
