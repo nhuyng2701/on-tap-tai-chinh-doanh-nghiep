@@ -1,6 +1,6 @@
 /* Service worker: lưu sẵn ứng dụng để mở được khi không có mạng.
    Khi sửa nội dung, tăng VERSION để máy người dùng tải bản mới. */
-const VERSION = 'tcdn-v1.1.3';
+const VERSION = 'tcdn-v1.1.4';
 const DOCS_CACHE = 'tcdn-docs'; // slide PDF đã mở được giữ lại qua các phiên bản để đọc khi không có mạng
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
