@@ -20,8 +20,12 @@ CHAPTERS.push({
     { h: 'Dòng tiền đều (annuity)', html: `${F('PV = C × {1 − {1}/{(1 + r)<sup>T</sup>}}/{r}')}${F('FV = C × {(1 + r)<sup>T</sup> − 1}/{r}')}
       ${F('Dòng tiền đều tăng trưởng: PV = {C<sub>1</sub>}/{r − g} × [1 − ({1 + g}/{1 + r})<sup>T</sup>]')}
       <ul><li><b>Dòng tiền đều cuối kỳ</b> (ordinary annuity): khoản đầu tiên ở cuối kỳ 1. <b>Dòng tiền đều đầu kỳ</b> (annuity due) = dòng tiền đều cuối kỳ × (1 + r).</li>
-      <li><b>Dòng tiền đều bị trì hoãn</b> (delayed annuity): nếu khoản đầu tiên nhận ở năm k thì công thức PV cho giá trị tại năm k − 1, sau đó chiết khấu thêm (k − 1) năm về hiện tại.</li>
       <li>Dòng tiền theo tháng: dùng r/12 và số kỳ = số năm × 12.</li></ul>
+      <h4>Dòng tiền đều trì hoãn (delayed annuity)</h4>
+      ${F('Dòng tiền đều trì hoãn: PV = C × {1 − (1 + r)<sup>−t</sup>}/{r} × (1 + r)<sup>−k</sup>')}
+      ${F('Số khoản tiền: t = y − x + 1,  x = năm nhận khoản đầu tiên (số năm nhỏ hơn trong đề), y = năm nhận khoản cuối cùng (số năm lớn hơn);  Số năm trì hoãn: k = y − t,  (= x − 1)')}
+      <ul><li>Phần C × [1 − (1 + r)<sup>−t</sup>]/r cho giá trị của t khoản tiền tại <b>năm k</b> (một năm trước khoản đầu tiên); nhân thêm (1 + r)<sup>−k</sup> để đưa về hiện tại.</li>
+      <li>Ví dụ: nhận $5.000 mỗi năm từ năm 3 đến năm 7, r = 10% → x = 3, y = 7; t = 7 − 3 + 1 = 5; k = 7 − 5 = 2.<br>PV = 5.000 × [1 − 1,1<sup>−5</sup>]/0,1 × 1,1<sup>−2</sup> = 18.953,93 × 0,826446 = <b>$15.664,41</b>.</li></ul>
       <p class="tip">Nhận biết PV hay FV: đề hỏi “giá trị hôm nay/bây giờ/khi bắt đầu” → PV; hỏi “sẽ có bao nhiêu vào cuối năm thứ n/khi nghỉ hưu” → FV.</p>` },
     { h: 'Khoản vay trả góp (amortized loan)', html: `<ul><li><b>Khoản vay chiết khấu thuần</b>: trả một lần cả gốc lẫn lãi khi đáo hạn. <b>Khoản vay trả lãi định kỳ</b>: trả lãi mỗi kỳ, gốc trả khi đáo hạn.</li>
       <li><b>Khoản vay trả góp</b>: mỗi kỳ trả một khoản cố định gồm lãi và một phần gốc; khoản trả = PV khoản vay / thừa số PV dòng tiền đều.</li>
