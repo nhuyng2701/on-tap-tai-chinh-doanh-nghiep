@@ -10,9 +10,12 @@ CHAPTERS.push({
       <li><b>Các loại cổ phiếu</b>: có công ty phát hành nhiều loại cổ phiếu với quyền biểu quyết khác nhau (dual-class) để giữ quyền kiểm soát.</li></ul>` },
     { h: 'Các phương thức bầu Hội đồng quản trị', html: `<ul><li><b>Biểu quyết thông thường (straight voting)</b>: bầu từng ghế một, mỗi cổ phần một phiếu cho mỗi ghế. Muốn chắc chắn có 1 ghế phải nắm <b>hơn 50%</b> cổ phần (+1 cổ phần) → bất lợi cho cổ đông thiểu số.</li>
       <li><b>Biểu quyết tích lũy (cumulative voting)</b>: bầu tất cả các ghế cùng lúc; tổng số phiếu = số cổ phần × số ghế, có thể dồn toàn bộ cho một ứng viên.</li></ul>
-      ${F('Số cổ phần cần để chắc chắn trúng 1 ghế = {N}/{S + 1} + 1')}
-      <p>N: số cổ phần (có quyền biểu quyết) lưu hành; S: số ghế được bầu. Tỷ lệ tối thiểu ≈ 1/(S + 1).</p>
-      <ul><li><b>Bầu so le (staggered elections)</b>: mỗi lần chỉ bầu một phần HĐQT → S nhỏ hơn → cổ đông thiểu số khó trúng cử hơn; đồng thời gây khó khăn cho thâu tóm.</li></ul>` },
+      <p>Ký hiệu: <b>S</b> – số lượng cổ phiếu đang lưu hành (có quyền biểu quyết); <b>N</b> – số ghế muốn giành; <b>M</b> – tổng số ghế được bầu.</p>
+      ${F('Bầu dồn phiếu – số CP tối thiểu để giành N ghế = {S × N}/{M + 1} + 1')}
+      ${F('Bầu thông thường – tỷ lệ để đảm bảo trúng cử: %X = 50% × S + 1,  tức hơn một nửa số cổ phần')}
+      ${F('Bầu dồn phiếu – tỷ lệ để đảm bảo trúng cử: %X = {N}/{M + 1}')}
+      <p>Ví dụ: 750.000 cổ phiếu, bầu 7 ghế, muốn giành 1 ghế → bầu dồn phiếu cần 750.000 × 1/8 + 1 = <b>93.751</b> CP (%X = 1/8 = 12,5%); bầu thông thường cần 50% × 750.000 + 1 = <b>375.001</b> CP. Muốn giành 3 ghế bằng bầu dồn phiếu: 750.000 × 3/8 + 1 = 281.251 CP.</p>
+      <ul><li><b>Bầu so le (staggered elections)</b>: mỗi lần chỉ bầu một phần HĐQT → M nhỏ hơn, N/(M + 1) lớn hơn → cổ đông thiểu số khó trúng cử hơn; đồng thời gây khó khăn cho thâu tóm.</li></ul>` },
     { h: 'Cổ phiếu ưu đãi (preferred stock)', html: `<ul><li>Được ưu tiên hơn cổ phiếu thường khi chia cổ tức và khi thanh lý; cổ tức thường cố định, không có quyền biểu quyết.</li>
       <li><b>Cổ tức tích lũy</b>: cổ tức chưa trả được cộng dồn và phải trả hết trước khi trả cổ tức cổ phiếu thường; <b>không tích lũy</b> thì không cộng dồn.</li>
       <li>Giống nợ (cổ tức cố định, có thể có quỹ thu hồi) nhưng cổ tức không được khấu trừ thuế với công ty phát hành; không trả cổ tức ưu đãi không làm công ty phá sản.</li></ul>` },
@@ -31,7 +34,7 @@ CHAPTERS.push({
     Q('Nếu Highway 65 chuyển sang bầu so le, mỗi lần bầu 4 ghế, bạn của Marisol (11,6%) có chắc chắn trúng cử không?', ['Có, vì 11,6% > 7,69%', 'Không, vì cần hơn 1/5 = 20%', 'Có, vì bầu so le có lợi cho cổ đông thiểu số', 'Không, vì cần hơn 50%'], 1, 'Mỗi lần 4 ghế → cần hơn 1/(4 + 1) = 20% &gt; 11,6% → <b>không chắc chắn</b>. Bầu so le làm giảm hiệu lực của biểu quyết tích lũy.', { src: 'Bài 4 – Ch.15' }),
     Q('Quyền cho phép cổ đông hiện hữu được mua cổ phiếu mới phát hành theo tỷ lệ sở hữu trước khi bán cho người ngoài là:', ['Quyền ủy quyền (proxy)', 'Quyền ưu tiên mua (preemptive right)', 'Quyền biểu quyết tích lũy', 'Quyền mua lại trước hạn (call)'], 1, 'Quyền ưu tiên mua giúp cổ đông giữ nguyên tỷ lệ sở hữu.', { src: 'Tự luyện' }),
     Q('Biểu quyết tích lũy có tác dụng chủ yếu là:', ['Giúp cổ đông lớn kiểm soát toàn bộ HĐQT', 'Giúp cổ đông thiểu số có cơ hội có đại diện trong HĐQT', 'Loại bỏ quyền biểu quyết', 'Bầu từng ghế riêng biệt'], 1, 'Cho phép dồn phiếu vào một ứng viên nên cổ đông thiểu số có thể giành ghế.', { src: 'Tự luyện' }),
-    Q('Theo biểu quyết thông thường, để chắc chắn giành được 1 ghế HĐQT, cổ đông cần:', ['1/(S + 1) cổ phần', 'Hơn 50% cổ phần', '20% cổ phần', '1 cổ phần'], 1, 'Mỗi ghế bầu riêng, đa số thắng mọi ghế → cần &gt; 50%.', { src: 'Tự luyện' }),
+    Q('Theo biểu quyết thông thường, để chắc chắn giành được 1 ghế HĐQT, cổ đông cần:', ['N/(M + 1) cổ phần', 'Hơn 50% cổ phần', '20% cổ phần', '1 cổ phần'], 1, 'Mỗi ghế bầu riêng, đa số thắng mọi ghế → cần &gt; 50%.', { src: 'Tự luyện' }),
     Q('Một công ty có 1.000.000 cổ phần, bầu 9 ghế theo biểu quyết tích lũy. Số cổ phần tối thiểu để chắc chắn có 1 ghế là:', ['100.001', '111.112', '500.001', '90.910'], 0, '1.000.000/(9 + 1) + 1 = <b>100.001</b>.', { src: 'Tự luyện' }),
     Q('Đặc điểm nào sau đây là của cổ phiếu ưu đãi?', ['Cổ tức được khấu trừ thuế cho công ty phát hành', 'Được ưu tiên trước cổ phiếu thường khi chia cổ tức và thanh lý', 'Luôn có quyền biểu quyết', 'Không trả cổ tức sẽ khiến công ty phá sản'], 1, 'Cổ phiếu ưu đãi ưu tiên về cổ tức và tài sản khi thanh lý; cổ tức không được khấu trừ thuế; thường không có quyền biểu quyết.', { src: 'Tự luyện' }),
     Q('Cổ tức ưu đãi tích lũy có nghĩa là:', ['Cổ tức tăng dần theo thời gian', 'Cổ tức chưa trả được cộng dồn và phải trả trước khi chia cổ tức cổ phiếu thường', 'Cổ tức được trả bằng cổ phiếu', 'Cổ tức được chuyển thành nợ'], 1, 'Khoản cổ tức bị hoãn (arrearage) phải được thanh toán trước cổ đông thường.', { src: 'Tự luyện' }),
