@@ -684,11 +684,10 @@ function viewSettings() {
     <div class="provs">${Object.entries(PROVIDERS).map(([k, p]) => `<button class="prov ${prov === k ? 'on' : ''}" data-p="${k}"><b>${esc(p.short)}</b><small>${s.keys[k] ? '✓ đã có key' : 'chưa có key'}</small></button>`).join('')}</div>
     <div id="pbox"></div>
     <div class="row" style="margin-top:18px"><button class="btn" id="save">Lưu</button><button class="btn ghost" id="test">Kiểm tra kết nối</button></div><div id="msg" class="hint" style="margin-top:10px"></div></div>
-  <div class="card"><h3>Ứng dụng xử lý lỗi thế nào?</h3><ul>
-    <li><b>Quá tải (503, 529, “high demand”) hoặc giới hạn lượt/phút (429):</b> tự chờ (đếm ngược) rồi thử lại; vẫn lỗi thì tự chuyển sang mô hình dự phòng của cùng nhà cung cấp.</li>
-    <li><b>Hết hạn mức (Gemini 429 “limit: 0”, OpenAI “insufficient_quota”…):</b> chuyển ngay sang mô hình dự phòng, không chờ.</li>
-    <li><b>Kiểm tra kết nối:</b> bước 1 chỉ gọi danh sách mô hình (thường dưới 1 giây, tối đa 8 giây); bước 2 cho AI trả lời thử một câu ngắn, hiện dần từng chữ.</li>
-    <li>Key chỉ lưu trên ${IS_DESKTOP ? 'máy này' : 'thiết bị này'} và chỉ gửi tới máy chủ của nhà cung cấp tương ứng. Chi phí gọi API tính vào tài khoản của bạn.</li></ul></div></div>`;
+  <div class="card"><h3>AI chấm bài như thế nào?</h3><ul>
+    <li>Bài trắc nghiệm được chấm ngay theo đáp án có sẵn; AI chỉ dùng để giải thích.</li>
+    <li><b>Hỏi AI</b> ở từng câu: AI giải thích vì sao đáp án đúng, chỉ ra chỗ bạn chọn sai và cách tính từng bước.</li>
+    <li><b>AI phân tích bài làm</b> sau khi nộp: tổng hợp các câu sai, mảng kiến thức còn yếu và gợi ý ôn tập.</li></ul></div></div>`;
   const renderProv = () => {
     const p = PROVIDERS[prov], model = s.models[prov] || p.def, custom = !p.models.some(m => m[0] === model);
     $('#pbox').innerHTML = `<label class="f">API key ${esc(p.name)}</label>
