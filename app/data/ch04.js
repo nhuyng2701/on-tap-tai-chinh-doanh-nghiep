@@ -3,7 +3,10 @@ CHAPTERS.push({
   desc: 'FV, PV, ghép lãi nhiều kỳ, APR và EAR, ghép lãi liên tục, dòng tiền đều, dòng tiền đều vĩnh viễn và tăng trưởng.',
   docs: [{ type: 'Slide', file: 'C04 - Dinh gia dong tien chiet khau.pdf' }],
   theory: [
-    { h: 'Giá trị tương lai và giá trị hiện tại (một kỳ, nhiều kỳ)', html: `${F('FV = PV × (1 + r)<sup>t</sup>')}${F('PV = {FV}/{(1 + r)<sup>t</sup>}')}
+    { h: 'Giá trị tương lai và giá trị hiện tại (một kỳ, nhiều kỳ)', html: `${F('Lãi kép: FV<sub>t</sub> = PV × (1 + r)<sup>t</sup>')}${F('PV = {FV}/{(1 + r)<sup>t</sup>}')}
+      ${F('Lãi đơn: FV<sub>t</sub> = PV × (1 + r × t)')}
+      <ul><li><b>Lãi đơn</b>: lãi chỉ tính trên số tiền gốc ban đầu, mỗi kỳ nhận cùng một khoản lãi PV × r.</li>
+      <li>Ví dụ: gửi $1.000, lãi suất 8%/năm trong 5 năm → lãi đơn: FV = 1.000 × (1 + 0,08 × 5) = <b>$1.400</b>; lãi kép: FV = 1.000 × 1,08<sup>5</sup> = <b>$1.469,33</b>. Chênh lệch $69,33 là lãi trên lãi.</li></ul>
       <ul><li>(1 + r)<sup>t</sup> là <b>thừa số giá trị tương lai</b>; 1/(1 + r)<sup>t</sup> là <b>thừa số chiết khấu</b>. Thời gian t là số mũ.</li>
       <li><b>Lãi kép</b>: lãi được tính trên cả lãi đã nhận (lãi trên lãi). Vì vậy tăng gấp đôi thời gian thì số tiền lãi tăng <b>hơn</b> gấp đôi.</li>
       <li>Tìm lãi suất: r = (FV/PV)<sup>1/t</sup> − 1. Tìm số kỳ: t = ln(FV/PV) / ln(1 + r).</li>
@@ -19,8 +22,14 @@ CHAPTERS.push({
       <li>Ví dụ: trái phiếu consol trả $50/năm mãi mãi, r = 2,9% → PV = 50/0,029 = $1.724,14.</li></ul>` },
     { h: 'Dòng tiền đều (annuity)', html: `${F('PV = C × {1 − {1}/{(1 + r)<sup>T</sup>}}/{r}')}${F('FV = C × {(1 + r)<sup>T</sup> − 1}/{r}')}
       ${F('Dòng tiền đều tăng trưởng: PV = {C<sub>1</sub>}/{r − g} × [1 − ({1 + g}/{1 + r})<sup>T</sup>]')}
-      <ul><li><b>Dòng tiền đều cuối kỳ</b> (ordinary annuity): khoản đầu tiên ở cuối kỳ 1. <b>Dòng tiền đều đầu kỳ</b> (annuity due) = dòng tiền đều cuối kỳ × (1 + r).</li>
+      <ul><li><b>Dòng tiền đều cuối kỳ</b> (ordinary annuity): khoản đầu tiên ở cuối kỳ 1 – hai công thức trên.</li>
       <li>Dòng tiền theo tháng: dùng r/12 và số kỳ = số năm × 12.</li></ul>
+      <h4>Dòng tiền đều đầu kỳ (annuity due)</h4>
+      ${F('Giá trị hiện tại: PV<sub>đầu kỳ</sub> = C × {1 − (1 + r)<sup>−t</sup>}/{r} × (1 + r)')}
+      ${F('Giá trị tương lai: FV<sub>đầu kỳ</sub> = C × {(1 + r)<sup>t</sup> − 1}/{r} × (1 + r)')}
+      <ul><li>Mỗi khoản tiền đến <b>sớm hơn một kỳ</b> so với dòng tiền đều cuối kỳ (khoản đầu tiên nhận/trả ngay hôm nay) nên giá trị = dòng tiền đều cuối kỳ × (1 + r).</li>
+      <li>Nhận biết: đề có “đầu mỗi năm”, “trả ngay hôm nay”, “trả trước”, tiền thuê nhà, học phí, phí bảo hiểm…</li>
+      <li>Ví dụ: $1.000 mỗi năm trong 5 năm, r = 10%, trả đầu mỗi năm → PV = 3.790,79 × 1,1 = <b>$4.169,87</b>; FV = 6.105,10 × 1,1 = <b>$6.715,61</b>.</li></ul>
       <h4>Dòng tiền đều trì hoãn (delayed annuity)</h4>
       ${F('Dòng tiền đều trì hoãn: PV = C × {1 − (1 + r)<sup>−t</sup>}/{r} × (1 + r)<sup>−k</sup>')}
       ${F('Số khoản tiền: t = y − x + 1,  x = năm nhận khoản đầu tiên (số năm nhỏ hơn trong đề), y = năm nhận khoản cuối cùng (số năm lớn hơn);  Số năm trì hoãn: k = y − t,  (= x − 1)')}

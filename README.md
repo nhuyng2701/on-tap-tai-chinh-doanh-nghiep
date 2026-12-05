@@ -7,7 +7,7 @@
 
 ## Tính năng
 - **10 chương** (1, 2, 3, 4, 5, 15, 16, 19, 26, 28): lý thuyết tóm tắt có công thức, bảng và mẹo thi.
-- **427 câu trắc nghiệm** chấm điểm ngay, có đáp án và lời giải từng bước:
+- **431 câu trắc nghiệm** chấm điểm ngay, có đáp án và lời giải từng bước:
   - câu hỏi Quiz 1–7 trên lớp (đã loại câu trùng, xếp đúng chương);
   - bài tập cuối chương chuyển thành trắc nghiệm, **giữ nguyên bảng số liệu như đề gốc**;
   - câu tự luyện cùng dạng.
