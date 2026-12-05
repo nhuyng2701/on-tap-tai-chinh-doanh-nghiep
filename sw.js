@@ -1,12 +1,12 @@
 /* Service worker: lưu sẵn ứng dụng để mở được khi không có mạng.
    Khi sửa nội dung, tăng VERSION để máy người dùng tải bản mới. */
-const VERSION = 'tcdn-v1.1.4';
+const VERSION = 'tcdn-v1.1.5';
 const DOCS_CACHE = 'tcdn-docs'; // slide PDF đã mở được giữ lại qua các phiên bản để đọc khi không có mạng
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'data/_base.js', 'data/ch01.js', 'data/ch02.js', 'data/ch03.js', 'data/ch04.js', 'data/ch05.js',
-  'data/ch15.js', 'data/ch16.js', 'data/ch19.js', 'data/ch26.js', 'data/ch28.js', 'data/more.js',
+  'data/ch13.js', 'data/ch15.js', 'data/ch16.js', 'data/ch19.js', 'data/ch26.js', 'data/ch28.js', 'data/more.js',
   'vendor/pdf.min.mjs', 'vendor/pdf.worker.min.mjs'
 ];
 
