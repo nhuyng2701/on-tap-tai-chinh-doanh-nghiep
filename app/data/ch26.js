@@ -16,9 +16,16 @@ CHAPTERS.push({
     { h: 'Chính sách tài chính ngắn hạn', html: `<ul><li><b>Quy mô đầu tư vào TSNH</b>: chính sách <b>linh hoạt</b> (nắm giữ nhiều tiền, chứng khoán, tồn kho; bán chịu dễ dãi) và chính sách <b>hạn chế</b> (giữ ít TSNH).</li>
       <li><b>Chi phí</b>: chi phí duy trì (carrying costs – tăng theo mức TSNH: chi phí cơ hội, lưu kho) và chi phí thiếu hụt (shortage costs – giảm khi TSNH tăng: chi phí giao dịch, mất doanh thu, mất khách). Mức tối ưu tối thiểu hóa tổng chi phí.</li>
       <li><b>Tài trợ TSNH</b>: chính sách linh hoạt (tài trợ bằng nhiều nguồn dài hạn, dư tiền) – chính sách hạn chế (dùng nhiều nợ ngắn hạn) – chính sách dung hòa (khớp kỳ hạn: TS ngắn hạn tạm thời tài trợ bằng nợ ngắn hạn).</li>
-      <li>Nguồn tài trợ ngắn hạn: vay ngân hàng không đảm bảo (hạn mức tín dụng, số dư bù đắp), vay có đảm bảo bằng khoản phải thu (bao thanh toán – factoring) hoặc tồn kho, thương phiếu, chấp nhận ngân hàng.</li></ul>` },
-    { h: 'Ngân sách tiền mặt', html: `<ul><li><b>Tiền thu</b>: dựa vào doanh thu dự báo và kỳ thu tiền. Với kỳ thu tiền 45 ngày trong quý 90 ngày: thu được (90 − 45)/90 = 1/2 doanh thu quý này + khoản phải thu đầu quý.</li>
+      <li>Nguồn tài trợ ngắn hạn: vay ngân hàng không đảm bảo (hạn mức tín dụng, số dư bù đắp), vay có đảm bảo bằng khoản phải thu (bao thanh toán – factoring) hoặc tồn kho, thương phiếu, chấp nhận ngân hàng.</li></ul>
+      ${T(['Khía cạnh chính sách', 'Thể hiện qua tỷ số', 'Chính sách linh hoạt', 'Chính sách hạn chế'], [
+        ['<b>Quy mô đầu tư</b> của DN vào TSLĐ (TSNH)', '<b>TSLĐ / Doanh thu</b>', 'Tỷ số <b>cao</b>', 'Tỷ số <b>thấp</b>'],
+        ['<b>Quy mô tài trợ</b> cho TSLĐ', '<b>NNH / NDH</b> (nợ ngắn hạn / nợ dài hạn)', 'Tỷ số <b>thấp</b>', 'Tỷ số <b>cao</b>']
+      ])}` },
+    { h: 'Ngân sách tiền mặt', html: `${F('CF thuần định kỳ = CF thu vào − CF chi ra')}
+      ${F('KPThu cuối kỳ = KPThu đầu kỳ + Doanh thu − Tiền mặt thu được')}
       ${F('Tiền thu = Khoản phải thu đầu kỳ + (1 − {ACP}/{90}) × Doanh thu quý')}
+      <ul><li><b>Tiền thu</b>: dựa vào doanh thu dự báo và kỳ thu tiền. Với kỳ thu tiền 45 ngày trong quý 90 ngày: thu được (90 − 45)/90 = 1/2 doanh thu quý này + khoản phải thu đầu quý.</li>
+      <li>Ví dụ: KPThu đầu quý $120, doanh thu quý $300, thu được $270 → KPThu cuối quý = 120 + 300 − 270 = <b>$150</b>.</li>
       <li><b>Tiền chi</b>: thanh toán cho nhà cung cấp (theo kỳ thanh toán), lương, thuế, chi phí khác, chi tiêu vốn, lãi vay và cổ tức.</li>
       <li>Số dư cuối kỳ = Số dư đầu kỳ + Dòng tiền vào ròng; so với số dư tối thiểu → thặng dư/thâm hụt lũy kế → kế hoạch vay ngắn hạn hoặc đầu tư tiền nhàn rỗi.</li></ul>` }
   ],

@@ -16,7 +16,14 @@ CHAPTERS.push({
       <p><b>Các vấn đề của IRR:</b></p><ul>
       <li><b>Dự án độc lập:</b> (1) dự án tài trợ – dòng tiền vào trước, ra sau: chấp nhận khi IRR &lt; r; (2) dòng tiền đổi dấu nhiều lần → <b>nhiều IRR</b> (dùng NPV hoặc MIRR).</li>
       <li><b>Dự án loại trừ nhau:</b> (1) <b>vấn đề quy mô</b>; (2) <b>vấn đề thời điểm</b> dòng tiền → IRR và NPV có thể xếp hạng khác nhau. Khắc phục: so sánh NPV, hoặc tính <b>IRR tăng thêm</b> (IRR của dòng tiền chênh lệch dự án lớn − dự án nhỏ): nếu IRR tăng thêm &gt; r → chọn dự án lớn.</li>
-      <li>Ưu điểm: dễ diễn giải, có liên hệ chặt chẽ với NPV, cho kết quả giống NPV với dự án độc lập thông thường.</li></ul>` },
+      <li>Ưu điểm: dễ diễn giải, có liên hệ chặt chẽ với NPV, cho kết quả giống NPV với dự án độc lập thông thường.</li></ul>
+      <h4>Dòng tiền bất thường và IRR</h4>
+      ${T(['Dạng dòng tiền', 'Đặc điểm', 'Quy tắc'], [
+        ['(−)(+)(+) – <b>đầu tư</b>', 'Chi tiền trước, thu tiền sau; đổi dấu 1 lần', 'Chấp nhận khi <b>IRR &gt; r</b>'],
+        ['(+)(−)(−) – <b>đi vay</b> (tài trợ)', 'Thu tiền trước, chi tiền sau; đổi dấu 1 lần', 'Chấp nhận khi <b>IRR &lt; r</b>'],
+        ['<b>Dòng tiền bất thường</b>', 'Đổi dấu <b>từ 2 lần trở lên</b> (số lần đổi dấu &gt; 1) → <b>nhiều IRR</b> (đa trị)', 'Không dùng IRR để thẩm định → dùng <b>NPV</b> hoặc <b>MIRR</b>']
+      ])}
+      <p>Số IRR tối đa bằng số lần đổi dấu của dòng tiền. Ví dụ: −100; +230; −132 đổi dấu 2 lần → có hai IRR (10% và 20%), nên IRR không cho kết luận rõ ràng.</p>` },
     { h: 'Chỉ số sinh lợi (Profitability index – PI)', html: `${F('PI = {PV dòng tiền tương lai}/{Vốn đầu tư ban đầu} = 1 + {NPV}/{C<sub>0</sub>}')}
       <ul><li>Dự án độc lập: chấp nhận khi PI &gt; 1 (tương đương NPV &gt; 0).</li><li>Dự án loại trừ nhau: PI có thể sai do vấn đề quy mô → dùng NPV hoặc PI tăng thêm.</li>
       <li><b>Phân bổ vốn có giới hạn (capital rationing):</b> xếp hạng theo PI và chọn tổ hợp dự án có <b>tổng NPV lớn nhất</b> trong ngân sách cho phép.</li></ul>` },

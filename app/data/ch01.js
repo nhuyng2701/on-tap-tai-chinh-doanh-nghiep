@@ -5,7 +5,12 @@ CHAPTERS.push({
   theory: [
     { h: 'Tài chính doanh nghiệp là gì?', html: `<p>Tài chính doanh nghiệp (TCDN) nghiên cứu cách doanh nghiệp <b>tạo ra giá trị</b> thông qua việc huy động vốn, đầu tư vốn và quản lý dòng tiền. Có thể hình dung doanh nghiệp qua <b>mô hình bảng cân đối kế toán</b>:</p>
       ${T(['Bên Tài sản (sử dụng vốn)', 'Bên Nguồn vốn (huy động vốn)'], [['Tài sản ngắn hạn (tiền, phải thu, tồn kho)', 'Nợ ngắn hạn'], ['Tài sản cố định hữu hình, vô hình', 'Nợ dài hạn'], ['', 'Vốn chủ sở hữu']])}
-      <p>Giám đốc tài chính (CFO) trả lời ba câu hỏi tương ứng với ba quyết định cơ bản.</p>` },
+      <p>Giám đốc tài chính (CFO) trả lời ba câu hỏi tương ứng với ba quyết định cơ bản. Mỗi phần của bảng cân đối gắn với một quyết định:</p>
+      ${T(['Khoản mục trên bảng cân đối', 'Quyết định tài chính'], [
+        ['<b>Tài sản cố định</b> hữu hình, vô hình', '→ <b>Quyết định đầu tư</b> (hoạch định ngân sách vốn)'],
+        ['<b>Vốn dài hạn</b> (nợ dài hạn + vốn chủ sở hữu)', '→ <b>Quyết định tài trợ</b> (cấu trúc vốn)'],
+        ['<b>Tài sản ngắn hạn</b> (tiền mặt, khoản phải thu, hàng tồn kho) và <b>nợ ngắn hạn</b>', '→ <b>Quyết định quản trị vốn luân chuyển</b>']
+      ])}` },
     { h: 'Ba quyết định tài chính cơ bản', html: `<ul>
       <li><b>Hoạch định ngân sách vốn (capital budgeting) – quyết định đầu tư:</b> nên đầu tư vào tài sản dài hạn, dự án nào? Ví dụ: có mua máy mới cho dây chuyền không, chọn dự án A hay B. Đánh giá dựa trên <i>quy mô, thời điểm và rủi ro</i> của dòng tiền tương lai.</li>
       <li><b>Cấu trúc vốn (capital structure) – quyết định tài trợ:</b> huy động vốn từ đâu, tỷ lệ nợ/vốn chủ sở hữu bao nhiêu? Ví dụ: dùng bao nhiêu nợ để tài trợ dự án, phát hành bao nhiêu cổ phiếu, tái cấp vốn khoản nợ sắp đến hạn.</li>
