@@ -73,8 +73,32 @@ const chLabel = c => 'Chương ' + c.num;
 function bestScore(chId) { const s = history().filter(h => h.kind === 'quiz' && h.ch === chId).map(h => h.score10); return s.length ? Math.max(...s) : null; }
 function ringStyle(p) { return `background:conic-gradient(var(--sage) ${p * 3.6}deg, var(--paper-2) 0)`; }
 const sleep = ms => new Promise(res => setTimeout(res, ms));
-function md(t) { // markdown tối giản cho câu trả lời của AI (đậm, nghiêng, mã, tiêu đề, danh sách, bảng)
+/* Công thức LaTeX đơn giản mà AI hay viết (\frac, ^, \text, \times…) → HTML dễ đọc, không cần thư viện */
+function tex(s) {
+  s = esc(s.trim());
+  const cmd = (re, f) => { let p; do { p = s; s = s.replace(re, f); } while (s !== p); };
+  cmd(/\\(?:text|mathrm|textbf|mathbf|operatorname|textit|mbox)\s*\{([^{}]*)\}/g, '$1');
+  cmd(/\\sqrt\s*\{([^{}]*)\}/g, '√($1)');
+  cmd(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '<span class="frac"><span>$1</span><span>$2</span></span>');
+  cmd(/\^\s*\{([^{}]*)\}/g, '<sup>$1</sup>');
+  cmd(/_\s*\{([^{}]*)\}/g, '<sub>$1</sub>');
+  s = s.replace(/\^([\w.,−-]+)/g, '<sup>$1</sup>').replace(/_(\w+)/g, '<sub>$1</sub>');
+  const SYM = { times: '×', cdot: '·', div: '÷', approx: '≈', le: '≤', leq: '≤', ge: '≥', geq: '≥', neq: '≠', ne: '≠', pm: '±', Delta: 'Δ', delta: 'δ', Sigma: 'Σ', sum: 'Σ', infty: '∞', alpha: 'α', beta: 'β', sigma: 'σ', rho: 'ρ', mu: 'μ',
+    rightarrow: '→', Rightarrow: '⇒', to: '→', implies: '⇒', ldots: '…', cdots: '…', dots: '…', quad: ' ', qquad: ' ', '%': '%', '$': '$', '&amp;': '', ',': ' ', ';': ' ', ':': ' ', '!': '', ' ': ' ', left: '', right: '', big: '', Big: '', displaystyle: '' };
+  s = s.replace(/\\(left|right|big|Big)\b\s*([()[\]|.]|\\\{|\\\})?/g, (m, c, d) => d && d !== '.' ? d.replace('\\', '') : '');
+  s = s.replace(/\\([A-Za-z]+|[%$,;:! ]|&amp;)/g, (m, c) => c in SYM ? SYM[c] : c);
+  s = s.replace(/&amp;/g, '').replace(/\\\\/g, '<br>').replace(/[{}]/g, '');
+  return s.replace(/-/g, '−');
+}
+function md(t) { // markdown tối giản cho câu trả lời của AI (đậm, nghiêng, mã, tiêu đề, danh sách, bảng, công thức)
+  const math = [];
+  const keep = (m, html) => { math.push(html); return '\u0002' + (math.length - 1) + '\u0003'; };
+  t = String(t)
+    .replace(/\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$/g, (m, a, b) => '\n' + keep(m, '<div class="formula mathf">' + tex(a != null ? a : b) + '</div>') + '\n')
+    .replace(/\\\(([\s\S]*?)\\\)/g, (m, a) => keep(m, '<span class="mathi">' + tex(a) + '</span>'))
+    .replace(/<br\s*\/?>/gi, '\u0001');
   const lines = esc(t).split('\n'); let out = '', list = '', table = [];
+  const fin = h => h.replace(/<p>\s*\u0002(\d+)\u0003\s*<\/p>/g, (m, i) => math[i]).replace(/\u0002(\d+)\u0003/g, (m, i) => math[i]).replace(/\u0001/g, '<br>');
   const inline = l => l.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<i>$2</i>').replace(/`([^`]+)`/g, '<code>$1</code>');
   const flushT = () => { if (!table.length) return; const rows = table.filter(r => !/^\|?\s*:?-{2,}/.test(r)).map(r => r.replace(/^\||\|$/g, '').split('|').map(c => inline(c.trim())));
     out += '<div class="tblwrap"><table class="dt">' + rows.map((r, i) => '<tr>' + r.map(c => i ? `<td>${c}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('') + '</table></div>'; table = []; };
@@ -89,7 +113,7 @@ function md(t) { // markdown tối giản cho câu trả lời của AI (đậm,
     else if (/^-{3,}$/.test(l.trim())) out += '<hr>';
     else if (l.trim()) out += '<p>' + inline(l) + '</p>';
   }
-  flushT(); flushL(); return out;
+  flushT(); flushL(); return fin(out);
 }
 const icon = {
   book: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>',
@@ -293,7 +317,7 @@ function aiBox(el, title) {
     fail(e) { stop.remove(); stat.style.display = 'none'; cancelAnimationFrame(raf); if (pending) txt.innerHTML = md(pending); note.innerHTML = `<div class="err">${esc(e.message)}</div>` + (e.fatal ? '<a class="btn ghost small" href="#/settings">Mở Cài đặt AI</a>' : ''); }
   };
 }
-const TUTOR = 'Bạn là giảng viên môn Tài chính doanh nghiệp (giáo trình Corporate Finance – Ross, Westerfield, Jaffe; ký hiệu như slide của lớp: CF(A) = CF(B) + CF(S), NWC, OCF, NPV, IRR, M&M…). Trả lời bằng tiếng Việt, ngắn gọn, rõ ràng, dùng gạch đầu dòng và trình bày phép tính từng bước. Dùng dấu chấm phân cách hàng nghìn và dấu phẩy thập phân theo kiểu Việt Nam.';
+const TUTOR = 'Bạn là giảng viên môn Tài chính doanh nghiệp (giáo trình Corporate Finance – Ross, Westerfield, Jaffe; ký hiệu như slide của lớp: CF(A) = CF(B) + CF(S), NWC, OCF, NPV, IRR, M&M…). Trả lời bằng tiếng Việt, ngắn gọn, rõ ràng, dùng gạch đầu dòng và trình bày phép tính từng bước. Dùng dấu chấm phân cách hàng nghìn và dấu phẩy thập phân theo kiểu Việt Nam. KHÔNG dùng LaTeX (không \\frac, \\[ \\], $$) và KHÔNG dùng thẻ HTML như <br>; viết công thức bằng văn bản thường trên một dòng, ví dụ: NPV = −1.000 + 400/1,1 + 400/1,1^2 = −305,79.';
 
 /* ---------- Thanh điều hướng ---------- */
 function renderNav() {

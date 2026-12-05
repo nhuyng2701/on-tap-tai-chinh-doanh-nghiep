@@ -1,7 +1,7 @@
-/* Service worker: lưu sẵn ứng dụng để mở được khi không có mạng.
-   Khi sửa nội dung, tăng VERSION để máy người dùng tải bản mới. */
-const VERSION = 'tcdn-v1.1.0';
-const DOCS_CACHE = 'tcdn-docs'; // slide PDF đã mở được giữ lại qua các phiên bản để đọc khi không có mạng
+﻿/* Service worker: lÆ°u sáºµn á»©ng dá»¥ng Ä‘á»ƒ má»Ÿ Ä‘Æ°á»£c khi khÃ´ng cÃ³ máº¡ng.
+   Khi sá»­a ná»™i dung, tÄƒng VERSION Ä‘á»ƒ mÃ¡y ngÆ°á»i dÃ¹ng táº£i báº£n má»›i. */
+const VERSION = 'tcdn-v1.1.1';
+const DOCS_CACHE = 'tcdn-docs'; // slide PDF Ä‘Ã£ má»Ÿ Ä‘Æ°á»£c giá»¯ láº¡i qua cÃ¡c phiÃªn báº£n Ä‘á»ƒ Ä‘á»c khi khÃ´ng cÃ³ máº¡ng
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
@@ -18,7 +18,7 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== DOCS_CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
-// PDF: lấy bản đã lưu nếu có (mở tức thì, không cần mạng), chưa có thì tải về rồi lưu lại
+// PDF: láº¥y báº£n Ä‘Ã£ lÆ°u náº¿u cÃ³ (má»Ÿ tá»©c thÃ¬, khÃ´ng cáº§n máº¡ng), chÆ°a cÃ³ thÃ¬ táº£i vá» rá»“i lÆ°u láº¡i
 async function pdfResponse(req) {
   const cache = await caches.open(DOCS_CACHE);
   const key = req.url.split('#')[0];
@@ -32,11 +32,11 @@ async function pdfResponse(req) {
 self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
-  // Chỉ xử lý file của chính ứng dụng; lệnh gọi AI và API máy cục bộ đi thẳng
+  // Chá»‰ xá»­ lÃ½ file cá»§a chÃ­nh á»©ng dá»¥ng; lá»‡nh gá»i AI vÃ  API mÃ¡y cá»¥c bá»™ Ä‘i tháº³ng
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/my/')) return;
   if (url.pathname.includes('/docs/')) { if (/\.pdf$/i.test(url.pathname)) e.respondWith(pdfResponse(req)); return; }
-  // Ưu tiên bản mới trên mạng, mất mạng thì dùng bản đã lưu
+  // Æ¯u tiÃªn báº£n má»›i trÃªn máº¡ng, máº¥t máº¡ng thÃ¬ dÃ¹ng báº£n Ä‘Ã£ lÆ°u
   e.respondWith(
     fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }

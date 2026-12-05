@@ -478,3 +478,9 @@ html.theme-anim,html.theme-anim *{transition:background-color .35s ease,border-c
 .topnav>a,.topnav .dd>button,.aibtn{white-space:nowrap}
 @media (max-width:1100px){.hd-in{gap:12px}.topnav{margin-left:0}.logo .lt small{display:none}.aibtn .lbl{display:none}}
 @media (max-width:430px){.hd-in{gap:8px}.logo{gap:8px}.logo .lt b{font-size:13.5px;max-width:120px}.hd-in .aibtn{padding:8px 10px}.themebtn{width:36px;height:36px}}
+/* Công thức trong câu trả lời AI */
+.mathf{white-space:normal;font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:15.5px;line-height:2.1;overflow-x:auto}
+.mathi{font-family:"Cambria Math",Cambria,"Times New Roman",serif}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 3px;font-size:.95em}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 4px 1px}
+.frac>span:last-child{padding:1px 4px 0}

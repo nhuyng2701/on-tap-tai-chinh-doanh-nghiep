@@ -16,12 +16,12 @@ using System.Windows.Forms;
 [assembly: System.Reflection.AssemblyTitle("Ã”n táº­p TÃ i chÃ­nh doanh nghiá»‡p")]
 [assembly: System.Reflection.AssemblyProduct("Ã”n táº­p TÃ i chÃ­nh doanh nghiá»‡p")]
 [assembly: System.Reflection.AssemblyCompany("@nhuyng2701")]
-[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.1.1.0")]
 
 static class Launcher
 {
     const int PORT = 47321;
-    const string VERSION = "1.1.0";
+    const string VERSION = "1.1.1";
     static readonly string BASE = "http://localhost:" + PORT + "/";
     static string appDir, dataDir, myDir, stateFile;
     static NotifyIcon tray;
