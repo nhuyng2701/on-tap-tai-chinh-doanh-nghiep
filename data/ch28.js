@@ -6,7 +6,7 @@ CHAPTERS.push({
     { h: 'Chính sách tín dụng', html: `<p><b>Ba thành phần của chính sách tín dụng:</b> (1) <b>Điều khoản bán hàng</b> (thời hạn tín dụng, chiết khấu tiền mặt, công cụ tín dụng); (2) <b>Phân tích tín dụng</b> (phân biệt khách hàng trả/không trả được – mô hình 5C: năng lực, vốn, tài sản đảm bảo, khả năng, điều kiện); (3) <b>Chính sách thu hồi nợ</b>.</p>
       <ul><li>Điều khoản “<b>2/10, net 30</b>”: được chiết khấu 2% nếu trả trong 10 ngày; nếu không, phải trả toàn bộ trong 30 ngày.</li>
       <li>Thời hạn tín dụng phụ thuộc: thời gian sử dụng/khả năng hư hỏng của hàng, nhu cầu, giá trị đơn hàng, rủi ro tín dụng, quy mô tài khoản, cạnh tranh, loại khách hàng.</li></ul>` },
-    { h: 'Chi phí của việc không nhận chiết khấu', html: `${F('EAR = (1 + d/(1 − d))<sup>365/(net − kỳ chiết khấu)</sup> − 1')}
+    { h: 'Chi phí của việc không nhận chiết khấu', html: `${F('EAR = (1 + {d}/{1 − d})<sup>365/(net − kỳ chiết khấu)</sup> − 1')}
       <p>Ví dụ “1/10, net 30”: không nhận chiết khấu = vay 99 trong 20 ngày, trả lãi 1 → lãi suất kỳ 1/99 = 1,01%; EAR = 1,0101<sup>18,25</sup> − 1 = <b>20,13%</b>.</p>
       <ul><li>Tăng % chiết khấu → EAR tăng. Kéo dài thời hạn tín dụng (net) → EAR giảm. Kéo dài thời hạn chiết khấu → khoảng thời gian “vay” ngắn lại → EAR tăng.</li></ul>` },
     { h: 'Kỳ thu tiền bình quân và khoản phải thu', html: `${F('ACP = Σ (tỷ lệ khách hàng × số ngày trả tiền)')}${F('Khoản phải thu bình quân = Doanh thu bình quân mỗi ngày × ACP')}
@@ -14,12 +14,12 @@ CHAPTERS.push({
     { h: 'Đánh giá chính sách tín dụng (chuyển từ bán tiền mặt sang bán chịu)', html: `<p>Ký hiệu: P giá bán, v chi phí biến đổi mỗi đơn vị, Q và Q' sản lượng cũ/mới, R tỷ suất sinh lợi yêu cầu mỗi kỳ.</p>
       ${F("Chi phí chuyển đổi = P·Q + v·(Q' − Q)")}${F("Lợi ích (vĩnh viễn) = (P − v)(Q' − Q) / R")}${F("NPV = −[P·Q + v·(Q' − Q)] + (P − v)(Q' − Q)/R")}
       <p>Nếu giá mới khác giá cũ: dòng tiền tăng thêm = (P' − v)Q' − (P − v)Q. Khi chuyển đổi, doanh nghiệp mất đi một kỳ thu tiền (khoản phải thu tích tụ) nhưng nhận thêm dòng tiền vĩnh viễn từ doanh số tăng.</p>` },
-    { h: 'Quyết định cấp tín dụng: đơn hàng một lần và lặp lại', html: `${F('Đơn hàng một lần: NPV = −v + (1 − π)·P / (1 + R)')}
+    { h: 'Quyết định cấp tín dụng: đơn hàng một lần và lặp lại', html: `${F('Đơn hàng một lần: NPV = −v + {(1 − π) × P}/{1 + R}')}
       <p>π: xác suất vỡ nợ. Xác suất vỡ nợ hòa vốn: 1 − π = v(1 + R)/P.</p>
-      ${F('Khách hàng lặp lại (vĩnh viễn, không vỡ nợ về sau): NPV = −v + (1 − π)(P − v)/R')}
+      ${F('Khách hàng lặp lại (vĩnh viễn, không vỡ nợ về sau): NPV = −v + {(1 − π)(P − v)}/{R}')}
       <p>Khi có khả năng mua lặp lại, lợi ích tương lai rất lớn nên doanh nghiệp chấp nhận xác suất vỡ nợ cao hơn → <b>điều khoản tín dụng nới lỏng hơn</b>; cấp tín dụng như một khoản đầu tư để “sàng lọc” khách hàng tốt.</p>` },
-    { h: 'Quản trị hàng tồn kho – mô hình EOQ', html: `${F('Tổng chi phí = Chi phí lưu kho + Chi phí đặt hàng = (Q/2)·CC + (T/Q)·F')}
-      ${F('EOQ = Q* = √(2·T·F / CC)')}
+    { h: 'Quản trị hàng tồn kho – mô hình EOQ', html: `${F('Tổng chi phí = Chi phí lưu kho + Chi phí đặt hàng = {Q}/{2} × CC + {T}/{Q} × F')}
+      ${F('EOQ = Q* = √{2 × T × F}/{CC}')}
       <ul><li>T: tổng nhu cầu năm; F: chi phí cố định mỗi lần đặt hàng; CC: chi phí lưu kho mỗi đơn vị mỗi năm; Q/2: tồn kho bình quân.</li>
       <li>Tại EOQ, chi phí lưu kho = chi phí đặt hàng. Nếu chi phí đặt hàng hiện tại &gt; chi phí lưu kho → nên <b>tăng</b> quy mô đơn hàng (và ngược lại).</li>
       <li>Tồn kho an toàn và điểm tái đặt hàng; các phương pháp khác: phân loại ABC, JIT, MRP. Vòng quay tồn kho càng cao → hàng luân chuyển càng nhanh.</li></ul>` }

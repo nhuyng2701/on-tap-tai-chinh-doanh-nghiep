@@ -10,7 +10,7 @@ CHAPTERS.push({
       <li><b>Các loại cổ phiếu</b>: có công ty phát hành nhiều loại cổ phiếu với quyền biểu quyết khác nhau (dual-class) để giữ quyền kiểm soát.</li></ul>` },
     { h: 'Các phương thức bầu Hội đồng quản trị', html: `<ul><li><b>Biểu quyết thông thường (straight voting)</b>: bầu từng ghế một, mỗi cổ phần một phiếu cho mỗi ghế. Muốn chắc chắn có 1 ghế phải nắm <b>hơn 50%</b> cổ phần (+1 cổ phần) → bất lợi cho cổ đông thiểu số.</li>
       <li><b>Biểu quyết tích lũy (cumulative voting)</b>: bầu tất cả các ghế cùng lúc; tổng số phiếu = số cổ phần × số ghế, có thể dồn toàn bộ cho một ứng viên.</li></ul>
-      ${F('Số cổ phần cần để chắc chắn trúng 1 ghế = N/(S + 1) + 1')}
+      ${F('Số cổ phần cần để chắc chắn trúng 1 ghế = {N}/{S + 1} + 1')}
       <p>N: số cổ phần (có quyền biểu quyết) lưu hành; S: số ghế được bầu. Tỷ lệ tối thiểu ≈ 1/(S + 1).</p>
       <ul><li><b>Bầu so le (staggered elections)</b>: mỗi lần chỉ bầu một phần HĐQT → S nhỏ hơn → cổ đông thiểu số khó trúng cử hơn; đồng thời gây khó khăn cho thâu tóm.</li></ul>` },
     { h: 'Cổ phiếu ưu đãi (preferred stock)', html: `<ul><li>Được ưu tiên hơn cổ phiếu thường khi chia cổ tức và khi thanh lý; cổ tức thường cố định, không có quyền biểu quyết.</li>
