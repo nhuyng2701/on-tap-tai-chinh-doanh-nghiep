@@ -12,17 +12,28 @@ CHAPTERS.push({
       <p class="tip">Thuế suất không làm thay đổi điểm hòa vốn EBIT (vì (1 − t) xuất hiện ở cả hai vế).</p>` },
     { h: 'Đòn bẩy tự tạo (homemade leverage)', html: `<p>Nhà đầu tư cá nhân có thể <b>tự vay hoặc cho vay</b> để tạo ra (hoặc gỡ bỏ) đòn bẩy giống như doanh nghiệp. Ví dụ: công ty tăng nợ nhưng cổ đông thích cấu trúc không nợ → bán bớt cổ phần và cho vay số tiền đó (mua trái phiếu) theo đúng tỷ lệ nợ của công ty → dòng tiền như cũ.</p>
       <p>Vì nhà đầu tư tự sao chép được mọi cấu trúc vốn, cấu trúc vốn của doanh nghiệp <b>không liên quan</b> đến giá trị (trong thị trường hoàn hảo, không thuế).</p>` },
-    { h: 'Định đề M&M khi không có thuế', html: `${F('Định đề I: V<sub>L</sub> = V<sub>U</sub>')}
-      <p>Giá trị doanh nghiệp có vay nợ bằng giá trị doanh nghiệp không vay nợ → cấu trúc vốn không ảnh hưởng giá trị.</p>
-      ${F('Định đề II: R<sub>S</sub> = R<sub>0</sub> + {B}/{S} × (R<sub>0</sub> − R<sub>B</sub>)')}
-      <ul><li>Chi phí vốn cổ phần <b>tăng theo tỷ lệ nợ/VCSH</b> vì rủi ro của cổ đông tăng.</li><li>WACC = R<sub>0</sub> (không đổi): R<sub>WACC</sub> = [B/(B + S)]R<sub>B</sub> + [S/(B + S)]R<sub>S</sub>. Khi không vay nợ: R<sub>S</sub> = R<sub>0</sub> = WACC.</li>
+    { h: 'Định đề M&M khi không có thuế', html: `${F('Định đề I (không thuế): V<sub>L</sub> = V<sub>U</sub>')}
+      <ul><li>Giá trị doanh nghiệp có vay nợ bằng giá trị doanh nghiệp không vay nợ → cấu trúc vốn không ảnh hưởng giá trị.</li>
+      <li>Trong điều kiện không thuế: <b>R<sub>0</sub> = WACC</b> (chi phí vốn của doanh nghiệp không nợ bằng chi phí vốn bình quân của doanh nghiệp có nợ).</li></ul>
+      ${F('Định đề II (không thuế): R<sub>S</sub> = R<sub>0</sub> + {B}/{S} × (R<sub>0</sub> − R<sub>B</sub>)')}
+      ${F('WACC (không thuế) = {B}/{B + S} × R<sub>B</sub> + {S}/{B + S} × R<sub>S</sub> = R<sub>0</sub>')}
+      <ul><li>Đòn bẩy tài chính <b>có tác động đến R<sub>S</sub></b>: R<sub>S</sub> của doanh nghiệp có nợ &gt; R<sub>S</sub> của doanh nghiệp không nợ; R<sub>S</sub> <b>tăng khi doanh nghiệp sử dụng nợ</b> (tăng theo B/S) vì rủi ro của cổ đông tăng.</li>
+      <li>Đòn bẩy tài chính <b>không tác động đến WACC</b>: phần nợ rẻ hơn bị bù trừ đúng bằng phần R<sub>S</sub> tăng lên → <b>WACC không thay đổi bất chấp cấu trúc vốn</b> và luôn bằng R<sub>0</sub>. Khi không vay nợ: R<sub>S</sub> = R<sub>0</sub> = WACC.</li>
       <li>Giả định: không thuế, không chi phí giao dịch, cá nhân và công ty vay cùng lãi suất.</li></ul>` },
     { h: 'Định đề M&M khi có thuế TNDN', html: `${F('Tấm chắn thuế lãi vay mỗi năm = t<sub>c</sub> × R<sub>B</sub> × B;  PV tấm chắn thuế (nợ vĩnh viễn) = t<sub>c</sub> × B')}
-      ${F('Định đề I: V<sub>L</sub> = V<sub>U</sub> + t<sub>c</sub> × B;  V<sub>U</sub> = {EBIT × (1 − t<sub>c</sub>)}/{R<sub>0</sub>}')}
-      ${F('Định đề II: R<sub>S</sub> = R<sub>0</sub> + {B}/{S} × (1 − t<sub>c</sub>) × (R<sub>0</sub> − R<sub>B</sub>)')}
-      ${F('WACC = {B}/{V} × R<sub>B</sub> × (1 − t<sub>c</sub>) + {S}/{V} × R<sub>S</sub> = R<sub>0</sub> × (1 − t<sub>c</sub> × {B}/{V})')}
-      <ul><li>Lãi vay được khấu trừ thuế → giá trị doanh nghiệp tăng theo nợ; WACC giảm khi tăng nợ.</li><li>Tấm chắn thuế là lý do chính khiến <b>chi phí nợ sau thuế</b> thấp hơn chi phí vốn cổ phần.</li>
-      <li>Theo M&M có thuế, cấu trúc vốn tối ưu là gần 100% nợ – thực tế bị giới hạn bởi chi phí kiệt quệ tài chính (chương 17).</li></ul>` }
+      ${F('Định đề I (có thuế): V<sub>L</sub> = V<sub>U</sub> + t<sub>c</sub> × B;  V<sub>U</sub> = {EBIT × (1 − t<sub>c</sub>)}/{R<sub>0</sub>}')}
+      <ul><li>Có thuế thì <b>giá trị doanh nghiệp tăng theo mức độ sử dụng nợ</b>: mỗi đồng nợ tăng thêm làm V<sub>L</sub> tăng t<sub>c</sub> đồng (nhờ tấm chắn thuế lãi vay).</li></ul>
+      ${F('Định đề II (có thuế): R<sub>S</sub> = R<sub>0</sub> + {B}/{S} × (1 − t<sub>c</sub>) × (R<sub>0</sub> − R<sub>B</sub>)')}
+      ${F('WACC (có thuế) = {B}/{V} × R<sub>B</sub> × (1 − t<sub>c</sub>) + {S}/{V} × R<sub>S</sub> = R<sub>0</sub> × (1 − t<sub>c</sub> × {B}/{V})')}
+      <ul><li>Đòn bẩy tài chính <b>có tác động đến R<sub>S</sub></b>: R<sub>S</sub> có nợ &gt; R<sub>S</sub> không nợ, R<sub>S</sub> tăng khi doanh nghiệp sử dụng nợ (nhưng tăng chậm hơn trường hợp không thuế vì có hệ số (1 − t<sub>c</sub>)).</li>
+      <li>Đòn bẩy tài chính <b>có tác động đến WACC</b>: WACC của doanh nghiệp có nợ &lt; WACC của doanh nghiệp không nợ (= R<sub>0</sub>); <b>WACC giảm khi doanh nghiệp sử dụng nợ</b>.</li>
+      <li>Tấm chắn thuế là lý do chính khiến <b>chi phí nợ sau thuế</b> thấp hơn chi phí vốn cổ phần.</li>
+      <li>Theo M&M có thuế, cấu trúc vốn tối ưu là gần 100% nợ – thực tế bị giới hạn bởi chi phí kiệt quệ tài chính (chương 17).</li></ul>` },
+    { h: 'So sánh nhanh M&M không thuế và có thuế', html: `${T(['', 'Không thuế', 'Có thuế TNDN'], [
+        ['Định đề I – giá trị doanh nghiệp', 'V<sub>L</sub> = V<sub>U</sub>; R<sub>0</sub> = WACC → cấu trúc vốn không ảnh hưởng giá trị', 'V<sub>L</sub> = V<sub>U</sub> + t<sub>c</sub>B → GTDN <b>tăng</b> theo mức độ sử dụng nợ'],
+        ['Định đề II – chi phí vốn cổ phần R<sub>S</sub>', 'Đòn bẩy <b>có</b> tác động: R<sub>S</sub> có nợ &gt; R<sub>S</sub> không nợ, R<sub>S</sub> tăng khi dùng nợ', 'Đòn bẩy <b>có</b> tác động: R<sub>S</sub> có nợ &gt; R<sub>S</sub> không nợ, R<sub>S</sub> tăng khi dùng nợ (chậm hơn)'],
+        ['WACC', 'Đòn bẩy <b>không</b> tác động: WACC = R<sub>0</sub>, không đổi bất chấp cấu trúc vốn', 'Đòn bẩy <b>có</b> tác động: WACC có nợ &lt; WACC không nợ, WACC <b>giảm</b> khi dùng nợ']
+      ])}` }
   ],
   cases: {
     fujita: `<b>Bài 1 & 2 – Fujita, Inc.</b>: không nợ, tổng giá trị thị trường $222.000, 7.400 cổ phiếu. EBIT bình thường $18.000; tăng trưởng mạnh: cao hơn 25%; suy thoái: thấp hơn 30%. Công ty xem xét phát hành $60.000 nợ lãi suất 7% để mua lại cổ phần. Giá cổ phiếu không đổi.`,

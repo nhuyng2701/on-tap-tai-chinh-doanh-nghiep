@@ -23,3 +23,4 @@ Ghi lại để tiếp tục nếu phiên làm việc bị gián đoạn (hết 
 - Bản Windows: srcbuild.bat → `gh release create vX.Y.Z distOnTapTCDN-Setup.exe`.
 - [x] v1.1.5: Ch.5 thêm mục "Dự án loại trừ lẫn nhau" (NPV/IRR/PI/PP, IRR tăng thêm, crossover, vì sao chọn khác nhau) + 9 câu; thêm Ch.13 Đòn bẩy (DOL, DFL, DTL, hòa vốn) + 15 câu (455 câu). Xóa các release cũ, chỉ giữ v1.1.5.
 - [x] v1.1.6: Ch.19 sửa mốc ngày (GDKHQ → ngày chốt = +2 ngày làm việc, 3 ngày tính cả hai đầu; vd 28/01 → 30/01), thêm công thức cổ tức mục tiêu = tỷ lệ mục tiêu × EPS1 và tỷ suất cổ tức; sửa 3 câu ngày, thêm 4 câu (459 câu).
+- [x] v1.1.7: Ch.19 thêm giá ngày GDKHQ, cổ tức tự tạo (tiền mặt vs mua lại), bảng cổ tức cổ phiếu/chia nhỏ/gộp + công thức CTCT; Ch.16 viết rõ định đề I/II không thuế – có thuế (R0 = WACC, tác động đến RS và WACC) + bảng so sánh; thêm 10 câu (469 câu).

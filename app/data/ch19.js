@@ -8,11 +8,18 @@ CHAPTERS.push({
       ${F('Ngày chốt danh sách = Ngày GDKHQ + 2 ngày làm việc,  từ ngày GDKHQ đến ngày chốt tính cả hai đầu là 3 ngày')}
       <p class="tip">Ví dụ: ngày không có cổ tức (GDKHQ) là <b>28/01</b> → ngày chốt danh sách là <b>30/01</b> (28, 29, 30). Ngày GDKHQ Thứ Ba 18/3 → ngày chốt Thứ Năm 20/3; ngày chốt Thứ Sáu 31/10 → ngày GDKHQ Thứ Tư 29/10. Bỏ qua Thứ Bảy, Chủ Nhật khi đếm.</p>
       ${F('Tỷ suất cổ tức = {Cổ tức trên một cổ phần}/{Giá thị trường mỗi cổ phần}')}
-      <p>Ví dụ: cổ tức $2/cổ phần, giá thị trường $40 → tỷ suất cổ tức = 2/40 = <b>5%</b>.</p>` },
+      <p>Ví dụ: cổ tức $2/cổ phần, giá thị trường $40 → tỷ suất cổ tức = 2/40 = <b>5%</b>.</p>
+      ${F('Giá vào ngày không có cổ tức: P<sub>ex</sub> = P<sub>trước</sub> − Cổ tức mỗi cổ phần,  bỏ qua thuế')}
+      <p>Vào ngày không có cổ tức (GDKHQ), <b>giá cổ phiếu giảm một khoản đúng bằng tiền cổ tức</b>, vì người mua từ ngày này không còn được nhận cổ tức. Ví dụ: giá $50, cổ tức $2 → giá ngày GDKHQ ≈ $48.</p>` },
     { h: 'Chính sách cổ tức không liên quan (M&M) và cổ tức tự tạo', html: `<p>Trong thị trường hoàn hảo (không thuế, không chi phí giao dịch, chính sách đầu tư cố định), <b>chính sách cổ tức không ảnh hưởng đến giá trị doanh nghiệp</b>: tăng cổ tức hôm nay phải bù bằng phát hành cổ phần mới → cổ tức tương lai cho cổ đông cũ giảm, PV không đổi.</p>
       ${F('P<sub>0</sub> = {Div<sub>1</sub>}/{1 + R} + {Div<sub>2</sub>}/{(1 + R)<sup>2</sup>} + …')}
-      <ul><li><b>Cổ tức tự tạo (homemade dividends)</b>: cổ đông muốn nhiều tiền hơn thì <b>bán bớt cổ phần</b>; muốn ít hơn thì <b>tái đầu tư cổ tức</b> mua thêm cổ phần → tự tạo chính sách cổ tức riêng.</li>
-      <li>Giá trị doanh nghiệp không đổi khi trả cổ tức: tài sản giảm đúng bằng số tiền chi trả, cổ đông nhận tiền tương ứng.</li></ul>` },
+      <p class="tip"><b>Kết luận:</b> chính sách chi trả cổ tức <b>không ảnh hưởng đến giá trị doanh nghiệp (GTDN)</b> trong điều kiện thị trường vốn hoàn hảo.</p>
+      <ul><li><b>Cổ tức tự tạo (homemade dividends)</b>: cổ đông muốn nhiều tiền hơn thì <b>bán bớt cổ phần</b>; muốn ít hơn thì <b>tái đầu tư cổ tức</b> mua thêm cổ phần → tự tạo chính sách cổ tức riêng.</li></ul>
+      ${T(['Cách chi trả tiền mặt', 'Điều gì thay đổi', 'Kết quả'], [
+        ['1. Trả cổ tức bằng tiền mặt', '<b>Giá cổ phiếu giảm</b> (đúng bằng cổ tức), số cổ phiếu không đổi', 'Cổ đông nhận tiền mặt'],
+        ['2. Mua lại cổ phần', '<b>Số lượng cổ phiếu giảm</b>, giá cổ phiếu không đổi', 'Cổ đông bán lại nhận tiền mặt']
+      ])}
+      <p>Ở cả hai cách, tài sản của doanh nghiệp giảm đúng bằng số tiền chi ra, nên <b>giá trị doanh nghiệp giảm trước khi sử dụng cổ tức tự tạo</b>. Nhưng khi tính cả số tiền cổ đông nhận về và việc cổ đông tự tạo cổ tức (bán bớt hoặc tái đầu tư), tổng tài sản của cổ đông <b>không đổi</b> → giá trị không đổi.</p>` },
     { h: 'Mua lại cổ phần (share repurchase)', html: `<ul><li>Các cách: mua trên thị trường mở, chào mua công khai (tender offer), mua lại có mục tiêu (targeted repurchase).</li>
       <li>Bỏ qua thuế và bất hoàn hảo: mua lại cổ phần <b>tương đương cổ tức tiền mặt</b> về tài sản cổ đông. Cổ tức: giá giảm, cổ đông nhận tiền. Mua lại: giá cổ phiếu không đổi, số cổ phiếu giảm, cổ đông bán nhận tiền.</li>
       <li>Mua lại làm EPS tăng (ít cổ phần hơn) nhưng P/E không đổi (bỏ qua thuế) – không tạo thêm giá trị.</li>
@@ -26,7 +33,20 @@ CHAPTERS.push({
     { h: 'Làm mượt cổ tức – mô hình Lintner', html: `${F('Cổ tức mục tiêu = Tỷ lệ chi trả mục tiêu × EPS<sub>1</sub> = t × EPS<sub>1</sub>')}
       ${F('Div<sub>1</sub> − Div<sub>0</sub> = s × (t × EPS<sub>1</sub> − Div<sub>0</sub>)')}
       <p>t: tỷ lệ chi trả mục tiêu; s: tốc độ điều chỉnh (0 &lt; s ≤ 1). Doanh nghiệp điều chỉnh cổ tức từ từ về mức mục tiêu. <b>s càng nhỏ càng thận trọng</b> (cổ tức thay đổi chậm, ổn định hơn).</p>` },
-    { h: 'Cổ tức cổ phiếu, chia tách và gộp cổ phiếu', html: `<ul><li><b>Cổ tức cổ phiếu nhỏ</b> (&lt; 20–25%): chuyển từ LN giữ lại sang cổ phiếu phổ thông và thặng dư vốn theo <b>giá thị trường</b>. <b>Cổ tức cổ phiếu lớn</b> (&gt; 20–25%): chuyển theo <b>mệnh giá</b>. Tổng VCSH không đổi.</li>
+    { h: 'Cổ tức cổ phiếu, chia tách và gộp cổ phiếu', html: `${T(['Cách trả', 'Số cổ phiếu (n)', 'Giá (P)', 'GTDN', 'Diễn đạt bằng'], [
+        ['Trả cổ tức bằng cổ phiếu', '<b>Tăng</b>', '<b>Giảm</b>', 'Trước và sau như nhau', 'Tỷ lệ % (vd 10%)'],
+        ['Chia nhỏ cổ phiếu (split)', '<b>Tăng</b>', '<b>Giảm</b>', 'Không đổi', 'Tỷ số (vd 2:1)'],
+        ['Gộp cổ phiếu (reverse split)', '<b>Giảm</b>', '<b>Tăng</b>', 'Không đổi', 'Tỷ số (vd 1:5)']
+      ])}
+      <h4>Trả cổ tức bằng cổ phiếu (CTCT)</h4>
+      ${F('Giá cổ phiếu sau khi chi trả CTCT = {Giá trước khi chi trả}/{1 + % cổ tức cổ phiếu}')}
+      ${F('Số lượng cổ phiếu sau khi chi trả = Số lượng cổ phiếu trước × (1 + % cổ tức cổ phiếu)')}
+      <p>Ví dụ: 10.000 cổ phiếu giá $30, cổ tức cổ phiếu 20% → 12.000 cổ phiếu, giá 30/1,2 = $25; GTDN vẫn là $300.000.</p>
+      <h4>Chia nhỏ và gộp cổ phiếu</h4>
+      <ul><li><b>Chia nhỏ tỷ lệ 2:1 (2 cho 1)</b>: 1 cổ phiếu cũ sau khi chia nhỏ đổi thành <b>2 cổ phiếu mới</b> → n × 2, P ÷ 2.</li>
+      <li><b>Gộp tỷ lệ 1:5 (1 cho 5)</b>: <b>5 cổ phiếu cũ đổi thành 1 cổ phiếu mới</b> → n ÷ 5, P × 5.</li></ul>
+      ${F('Tỷ lệ a:b (a cho b): n<sub>sau</sub> = n<sub>trước</sub> × {a}/{b};  P<sub>sau</sub> = P<sub>trước</sub> × {b}/{a}')}
+      <ul><li><b>Cổ tức cổ phiếu nhỏ</b> (&lt; 20–25%): chuyển từ LN giữ lại sang cổ phiếu phổ thông và thặng dư vốn theo <b>giá thị trường</b>. <b>Cổ tức cổ phiếu lớn</b> (&gt; 20–25%): chuyển theo <b>mệnh giá</b>. Tổng VCSH không đổi.</li>
       <li><b>Chia tách cổ phiếu</b> (split) a-cho-b: số cổ phiếu × a/b, giá và mệnh giá × b/a; không có bút toán chuyển vốn.</li>
       <li><b>Gộp cổ phiếu</b> (reverse split) a-cho-b (a &lt; b): mỗi b cổ phiếu cũ thành a cổ phiếu mới → giá và mệnh giá tăng b/a lần. Ví dụ gộp “một cho bốn”: mệnh giá $1 → $4.</li>
       <li>Giá sau chia/gộp hoặc sau cổ tức cổ phiếu = Tổng giá trị VCSH / Số cổ phiếu mới. Lý do: đưa giá về “vùng giao dịch tối ưu”, tín hiệu, tăng thanh khoản.</li></ul>` }

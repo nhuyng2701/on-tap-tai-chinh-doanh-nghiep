@@ -151,6 +151,13 @@
     Q('Khi EBIT thực tế cao hơn EBIT hòa vốn, việc tăng đòn bẩy tài chính sẽ:', ['Làm giảm EPS', 'Làm tăng EPS', 'Không ảnh hưởng EPS', 'Làm EPS bằng 0'], 1, 'Trên điểm hòa vốn EBIT, phương án nhiều nợ có <b>EPS cao hơn</b>; dưới điểm hòa vốn thì ngược lại.'),
     Q('Theo M&M có thuế (không có chi phí kiệt quệ tài chính), cấu trúc vốn tối ưu là:', ['100% vốn cổ phần', '50% nợ, 50% vốn cổ phần', 'Gần 100% nợ', 'Không xác định được'], 2, 'Mỗi đồng nợ thêm tăng giá trị doanh nghiệp T<sub>C</sub> đồng → mô hình hàm ý dùng <b>gần 100% nợ</b>. Thực tế bị giới hạn bởi chi phí kiệt quệ tài chính (Chương 17).')
   ]);
+  add('ch16', [
+    Q('Theo M&M định đề II không thuế, khi doanh nghiệp tăng tỷ lệ nợ thì:', ['R<sub>S</sub> tăng và WACC không đổi (= R<sub>0</sub>)', 'R<sub>S</sub> không đổi và WACC giảm', 'R<sub>S</sub> tăng và WACC giảm', 'R<sub>S</sub> giảm và WACC tăng'], 0, 'Không thuế: đòn bẩy tác động đến R<sub>S</sub> (tăng theo B/S) nhưng <b>không</b> tác động đến WACC – WACC = R<sub>0</sub> bất chấp cấu trúc vốn.'),
+    Q('Theo M&M có thuế TNDN, khi doanh nghiệp tăng sử dụng nợ thì:', ['Giá trị doanh nghiệp tăng, R<sub>S</sub> tăng, WACC giảm', 'Giá trị doanh nghiệp không đổi, WACC không đổi', 'Giá trị doanh nghiệp giảm, WACC tăng', 'R<sub>S</sub> giảm, WACC giảm'], 0, 'Có thuế: V<sub>L</sub> = V<sub>U</sub> + t<sub>c</sub>B tăng theo nợ; R<sub>S</sub> vẫn tăng; WACC có nợ &lt; WACC không nợ và <b>giảm</b> khi dùng nợ.'),
+    Q('R<sub>0</sub> = 12%, R<sub>B</sub> = 8%, B/S = 0,5, không thuế. R<sub>S</sub> và WACC là:', ['14% và 12%', '14% và 10,67%', '12% và 12%', '16% và 12%'], 0, 'R<sub>S</sub> = 12% + 0,5 × (12% − 8%) = <b>14%</b>. WACC = (1/3) × 8% + (2/3) × 14% = <b>12%</b> = R<sub>0</sub>.'),
+    Q('R<sub>0</sub> = 12%, R<sub>B</sub> = 8%, B/S = 0,5, thuế 20%. R<sub>S</sub> và WACC là:', ['13,6% và 11,2%', '14% và 12%', '13,6% và 12%', '14% và 11,2%'], 0, 'R<sub>S</sub> = 12% + 0,5 × 0,8 × 4% = <b>13,6%</b>. B/V = 1/3 → WACC = (1/3) × 8% × 0,8 + (2/3) × 13,6% = <b>11,2%</b> = 12% × (1 − 0,2/3) &lt; R<sub>0</sub>.'),
+    Q('Trong điều kiện không thuế, phát biểu nào đúng?', ['R<sub>0</sub> = WACC và giá trị doanh nghiệp không phụ thuộc cấu trúc vốn', 'WACC giảm khi tăng nợ', 'R<sub>S</sub> không phụ thuộc tỷ lệ nợ', 'Giá trị doanh nghiệp tăng theo nợ'], 0, 'M&M I không thuế: V<sub>L</sub> = V<sub>U</sub>, R<sub>0</sub> = WACC.')
+  ]);
 
   /* ===================== CHƯƠNG 19 ===================== */
   add('ch19', [
@@ -172,6 +179,13 @@
     Q('Công ty có tỷ lệ chi trả mục tiêu 35%, EPS dự kiến năm tới $6. Cổ tức mục tiêu là:', ['$1,75', '$2,10', '$3,90', '$6,00'], 1, 'Cổ tức mục tiêu = tỷ lệ mục tiêu × EPS<sub>1</sub> = 0,35 × 6 = <b>$2,10</b>.'),
     Q('Cổ phiếu giá $25, tỷ lệ chi trả mục tiêu 40%, EPS năm tới $3,125. Nếu công ty trả đúng cổ tức mục tiêu, tỷ suất cổ tức là:', ['4%', '5%', '12,5%', '40%'], 1, 'Cổ tức = 0,4 × 3,125 = $1,25 → tỷ suất cổ tức = 1,25/25 = <b>5%</b>.'),
     Q('Giá cổ phiếu tăng khi công ty bất ngờ tăng cổ tức, chủ yếu vì:', ['Cổ tức làm tăng giá trị tài sản', 'Nội dung thông tin: thị trường hiểu đó là tín hiệu ban quản lý kỳ vọng thu nhập tương lai tốt hơn', 'Thuế cổ tức giảm', 'Số cổ phiếu giảm'], 1, 'Đây là <b>hiệu ứng nội dung thông tin</b> (information content effect) – cổ tức truyền tín hiệu về triển vọng.')
+  ]);
+  add('ch19', [
+    Q('Cổ phiếu giá $40, có 8.000 cổ phiếu; công ty trả cổ tức bằng cổ phiếu 25%. Giá và số lượng cổ phiếu sau khi chi trả là:', ['$32 và 10.000 cổ phiếu', '$30 và 10.000 cổ phiếu', '$40 và 10.000 cổ phiếu', '$32 và 8.000 cổ phiếu'], 0, 'Giá sau = 40/(1 + 25%) = <b>$32</b>; số lượng sau = 8.000 × 1,25 = <b>10.000</b>. GTDN trước và sau đều là $320.000.'),
+    Q('Bạn có 1.000 cổ phiếu giá $80. Công ty chia nhỏ cổ phiếu tỷ lệ 2:1 (2 cho 1). Sau khi chia:', ['2.000 cổ phiếu, giá $40', '500 cổ phiếu, giá $160', '2.000 cổ phiếu, giá $80', '1.000 cổ phiếu, giá $40'], 0, 'Mỗi cổ phiếu cũ đổi thành 2 cổ phiếu mới → n = <b>2.000</b>, P = 80/2 = <b>$40</b>; tổng giá trị vẫn $80.000.'),
+    Q('Công ty gộp cổ phiếu tỷ lệ 1:5 (1 cho 5). Nhà đầu tư có 1.000 cổ phiếu giá $3 sẽ có:', ['200 cổ phiếu, giá $15', '5.000 cổ phiếu, giá $0,60', '200 cổ phiếu, giá $3', '1.000 cổ phiếu, giá $15'], 0, '5 cổ phiếu cũ đổi thành 1 cổ phiếu mới → n = 1.000/5 = <b>200</b>, P = 3 × 5 = <b>$15</b>; giá trị vẫn $3.000.'),
+    Q('Phát biểu nào đúng về trả cổ tức bằng cổ phiếu, chia nhỏ và gộp cổ phiếu?', ['Cả ba đều không làm thay đổi giá trị doanh nghiệp', 'Trả cổ tức bằng cổ phiếu làm giá cổ phiếu tăng', 'Chia nhỏ cổ phiếu làm số cổ phiếu giảm', 'Gộp cổ phiếu làm giá trị doanh nghiệp tăng'], 0, 'Cổ tức cổ phiếu và chia nhỏ: n tăng, P giảm; gộp: n giảm, P tăng. Cả ba đều giữ nguyên <b>GTDN</b>.'),
+    Q('Theo M&M, trong thị trường vốn hoàn hảo, trả cổ tức tiền mặt và mua lại cổ phần khác nhau ở chỗ:', ['Cổ tức làm giá cổ phiếu giảm; mua lại làm số lượng cổ phiếu giảm – tài sản cổ đông như nhau', 'Cổ tức làm giá trị doanh nghiệp tăng', 'Mua lại làm giá cổ phiếu giảm', 'Hai cách tạo ra giá trị khác nhau cho cổ đông'], 0, 'Trả cổ tức: <b>giá giảm</b>, số cổ phiếu không đổi. Mua lại: <b>số lượng giảm</b>, giá không đổi. Chính sách chi trả không ảnh hưởng GTDN trong thị trường hoàn hảo.')
   ]);
 
   /* ===================== CHƯƠNG 26 ===================== */
