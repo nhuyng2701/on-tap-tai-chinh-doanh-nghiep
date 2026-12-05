@@ -1,8 +1,8 @@
-// Ôn tập Tài chính doanh nghiệp – trình khởi chạy cho Windows (@nhuyng2701)
-// Chạy một máy chủ web nhỏ trên http://localhost:47321/ phục vụ thư mục "app",
-// lưu tài liệu tải lên + kết quả học tập vào Documents\On tap TCDN, rồi mở
-// ứng dụng trong cửa sổ Edge/Chrome dạng ứng dụng (không thanh địa chỉ).
-// Biên dịch: src\build.bat (.NET Framework 4.x có sẵn trên Windows 10/11).
+﻿// Ã”n táº­p TÃ i chÃ­nh doanh nghiá»‡p â€“ trÃ¬nh khá»Ÿi cháº¡y cho Windows (@nhuyng2701)
+// Cháº¡y má»™t mÃ¡y chá»§ web nhá» trÃªn http://localhost:47321/ phá»¥c vá»¥ thÆ° má»¥c "app",
+// lÆ°u tÃ i liá»‡u táº£i lÃªn + káº¿t quáº£ há»c táº­p vÃ o Documents\On tap TCDN, rá»“i má»Ÿ
+// á»©ng dá»¥ng trong cá»­a sá»• Edge/Chrome dáº¡ng á»©ng dá»¥ng (khÃ´ng thanh Ä‘á»‹a chá»‰).
+// BiÃªn dá»‹ch: src\build.bat (.NET Framework 4.x cÃ³ sáºµn trÃªn Windows 10/11).
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -13,15 +13,15 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
-[assembly: System.Reflection.AssemblyTitle("Ôn tập Tài chính doanh nghiệp")]
-[assembly: System.Reflection.AssemblyProduct("Ôn tập Tài chính doanh nghiệp")]
+[assembly: System.Reflection.AssemblyTitle("Ã”n táº­p TÃ i chÃ­nh doanh nghiá»‡p")]
+[assembly: System.Reflection.AssemblyProduct("Ã”n táº­p TÃ i chÃ­nh doanh nghiá»‡p")]
 [assembly: System.Reflection.AssemblyCompany("@nhuyng2701")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
 
 static class Launcher
 {
     const int PORT = 47321;
-    const string VERSION = "1.0.0";
+    const string VERSION = "1.1.0";
     static readonly string BASE = "http://localhost:" + PORT + "/";
     static string appDir, dataDir, myDir, stateFile;
     static NotifyIcon tray;
@@ -38,10 +38,10 @@ static class Launcher
         }
         if (!File.Exists(Path.Combine(appDir, "index.html")))
         {
-            MessageBox.Show("Không tìm thấy thư mục \"app\" bên cạnh chương trình:\n" + appDir + "\n\nHãy cài lại ứng dụng.", "Ôn tập TCDN", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show("KhÃ´ng tÃ¬m tháº¥y thÆ° má»¥c \"app\" bÃªn cáº¡nh chÆ°Æ¡ng trÃ¬nh:\n" + appDir + "\n\nHÃ£y cÃ i láº¡i á»©ng dá»¥ng.", "Ã”n táº­p TCDN", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
-        // Thư mục dữ liệu: bộ cài ghi vào data-dir.txt; mặc định Documents\On tap TCDN
+        // ThÆ° má»¥c dá»¯ liá»‡u: bá»™ cÃ i ghi vÃ o data-dir.txt; máº·c Ä‘á»‹nh Documents\On tap TCDN
         dataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "On tap TCDN");
         try
         {
@@ -52,16 +52,16 @@ static class Launcher
         myDir = Path.Combine(dataDir, "Tai lieu cua toi");
         stateFile = Path.Combine(dataDir, "du-lieu.json");
         try { Directory.CreateDirectory(myDir); }
-        catch (Exception e) { MessageBox.Show("Không tạo được thư mục dữ liệu:\n" + dataDir + "\n\n" + e.Message, "Ôn tập TCDN", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+        catch (Exception e) { MessageBox.Show("KhÃ´ng táº¡o Ä‘Æ°á»£c thÆ° má»¥c dá»¯ liá»‡u:\n" + dataDir + "\n\n" + e.Message, "Ã”n táº­p TCDN", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
 
         HttpListener http = new HttpListener();
         http.Prefixes.Add(BASE);
         try { http.Start(); }
         catch (HttpListenerException)
         {
-            // Ứng dụng đang chạy (cổng đã được dùng): chỉ mở thêm cửa sổ
+            // á»¨ng dá»¥ng Ä‘ang cháº¡y (cá»•ng Ä‘Ã£ Ä‘Æ°á»£c dÃ¹ng): chá»‰ má»Ÿ thÃªm cá»­a sá»•
             if (Ping()) { OpenWindow(); return; }
-            MessageBox.Show("Cổng " + PORT + " đang bị chương trình khác sử dụng nên không mở được ứng dụng.", "Ôn tập TCDN", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show("Cá»•ng " + PORT + " Ä‘ang bá»‹ chÆ°Æ¡ng trÃ¬nh khÃ¡c sá»­ dá»¥ng nÃªn khÃ´ng má»Ÿ Ä‘Æ°á»£c á»©ng dá»¥ng.", "Ã”n táº­p TCDN", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
         Thread t = new Thread(delegate () { Serve(http); });
@@ -70,25 +70,25 @@ static class Launcher
         Application.EnableVisualStyles();
         tray = new NotifyIcon();
         try { tray.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { tray.Icon = SystemIcons.Application; }
-        tray.Text = "Ôn tập Tài chính doanh nghiệp";
+        tray.Text = "Ã”n táº­p TÃ i chÃ­nh doanh nghiá»‡p";
         ContextMenu menu = new ContextMenu();
-        menu.MenuItems.Add("Mở ứng dụng", delegate { OpenWindow(); });
-        menu.MenuItems.Add("Mở thư mục dữ liệu", delegate { try { Process.Start("explorer.exe", "\"" + dataDir + "\""); } catch { } });
+        menu.MenuItems.Add("Má»Ÿ á»©ng dá»¥ng", delegate { OpenWindow(); });
+        menu.MenuItems.Add("Má»Ÿ thÆ° má»¥c dá»¯ liá»‡u", delegate { try { Process.Start("explorer.exe", "\"" + dataDir + "\""); } catch { } });
         menu.MenuItems.Add("-");
-        menu.MenuItems.Add("Thoát", delegate { tray.Visible = false; Application.Exit(); });
+        menu.MenuItems.Add("ThoÃ¡t", delegate { tray.Visible = false; Application.Exit(); });
         tray.ContextMenu = menu;
         tray.DoubleClick += delegate { OpenWindow(); };
         tray.Visible = true;
 
-        // --server: chỉ chạy máy chủ (dùng khi phát triển/kiểm thử), không mở cửa sổ
+        // --server: chá»‰ cháº¡y mÃ¡y chá»§ (dÃ¹ng khi phÃ¡t triá»ƒn/kiá»ƒm thá»­), khÃ´ng má»Ÿ cá»­a sá»•
         Process p = Array.IndexOf(args, "--server") >= 0 ? null : OpenWindow();
         if (p != null)
         {
-            // Đóng cửa sổ ứng dụng → tắt máy chủ (trừ khi còn cửa sổ khác dùng cùng hồ sơ)
+            // ÄÃ³ng cá»­a sá»• á»©ng dá»¥ng â†’ táº¯t mÃ¡y chá»§ (trá»« khi cÃ²n cá»­a sá»• khÃ¡c dÃ¹ng cÃ¹ng há»“ sÆ¡)
             Thread w = new Thread(delegate ()
             {
                 try { p.WaitForExit(); } catch { }
-                // Edge có thể chuyển cửa sổ sang tiến trình khác: chờ đến khi hồ sơ không còn được dùng
+                // Edge cÃ³ thá»ƒ chuyá»ƒn cá»­a sá»• sang tiáº¿n trÃ¬nh khÃ¡c: chá» Ä‘áº¿n khi há»“ sÆ¡ khÃ´ng cÃ²n Ä‘Æ°á»£c dÃ¹ng
                 do { Thread.Sleep(2000); } while (ProfileInUse());
                 tray.Visible = false; Application.Exit();
             });
@@ -106,7 +106,7 @@ static class Launcher
 
     static bool ProfileInUse()
     {
-        // Edge/Chrome giữ file "lockfile" trong hồ sơ khi còn cửa sổ mở
+        // Edge/Chrome giá»¯ file "lockfile" trong há»“ sÆ¡ khi cÃ²n cá»­a sá»• má»Ÿ
         string lf = Path.Combine(ProfileDir(), "lockfile");
         if (!File.Exists(lf)) return false;
         try { using (File.Open(lf, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) { } return false; }
@@ -155,11 +155,11 @@ static class Launcher
             }
             Process.Start(BASE);
         }
-        catch (Exception e) { MessageBox.Show("Không mở được trình duyệt: " + e.Message + "\nHãy mở " + BASE + " bằng trình duyệt bất kỳ.", "Ôn tập TCDN"); }
+        catch (Exception e) { MessageBox.Show("KhÃ´ng má»Ÿ Ä‘Æ°á»£c trÃ¬nh duyá»‡t: " + e.Message + "\nHÃ£y má»Ÿ " + BASE + " báº±ng trÃ¬nh duyá»‡t báº¥t ká»³.", "Ã”n táº­p TCDN"); }
         return null;
     }
 
-    // ===================== Máy chủ web =====================
+    // ===================== MÃ¡y chá»§ web =====================
     static void Serve(HttpListener http)
     {
         while (http.IsListening)
@@ -177,7 +177,7 @@ static class Launcher
         {
             string path = Uri.UnescapeDataString(rq.Url.AbsolutePath);
             string m = rq.HttpMethod.ToUpperInvariant();
-            // Chặn trang web lạ gửi lệnh ghi/xóa vào máy chủ cục bộ
+            // Cháº·n trang web láº¡ gá»­i lá»‡nh ghi/xÃ³a vÃ o mÃ¡y chá»§ cá»¥c bá»™
             string origin = rq.Headers["Origin"];
             if (m != "GET" && m != "HEAD" && origin != null && origin.TrimEnd('/') != BASE.TrimEnd('/') && origin.TrimEnd('/') != "http://127.0.0.1:" + PORT)
             { rs.StatusCode = 403; rs.Close(); return; }
@@ -211,7 +211,7 @@ static class Launcher
                 if (f == null || !File.Exists(f)) { NotFound(rs); return; }
                 SendFile(rq, rs, f); return;
             }
-            // File tĩnh của ứng dụng
+            // File tÄ©nh cá»§a á»©ng dá»¥ng
             string rel = path.TrimStart('/');
             if (rel.Length == 0) rel = "index.html";
             string full = Safe(appDir, rel);
@@ -225,7 +225,7 @@ static class Launcher
         }
     }
 
-    // Tài liệu của tôi: Documents\On tap TCDN\Tai lieu cua toi\<chương>\<tên file>
+    // TÃ i liá»‡u cá»§a tÃ´i: Documents\On tap TCDN\Tai lieu cua toi\<chÆ°Æ¡ng>\<tÃªn file>
     static void MyApi(HttpListenerRequest rq, HttpListenerResponse rs, string m)
     {
         string scope = Clean(rq.QueryString["scope"] ?? "");
@@ -282,7 +282,7 @@ static class Launcher
         return s;
     }
 
-    // Ghép đường dẫn và bảo đảm không thoát ra khỏi thư mục gốc
+    // GhÃ©p Ä‘Æ°á»ng dáº«n vÃ  báº£o Ä‘áº£m khÃ´ng thoÃ¡t ra khá»i thÆ° má»¥c gá»‘c
     static string Safe(string root, string rel)
     {
         try
@@ -333,7 +333,7 @@ static class Launcher
                     rs.OutputStream.Write(buf, 0, n); left -= n;
                 }
             }
-            catch (HttpListenerException) { } // trình duyệt hủy giữa chừng
+            catch (HttpListenerException) { } // trÃ¬nh duyá»‡t há»§y giá»¯a chá»«ng
         }
         try { rs.Close(); } catch { }
     }
