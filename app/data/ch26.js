@@ -18,7 +18,7 @@ CHAPTERS.push({
       <li><b>Tài trợ TSNH</b>: chính sách linh hoạt (tài trợ bằng nhiều nguồn dài hạn, dư tiền) – chính sách hạn chế (dùng nhiều nợ ngắn hạn) – chính sách dung hòa (khớp kỳ hạn: TS ngắn hạn tạm thời tài trợ bằng nợ ngắn hạn).</li>
       <li>Nguồn tài trợ ngắn hạn: vay ngân hàng không đảm bảo (hạn mức tín dụng, số dư bù đắp), vay có đảm bảo bằng khoản phải thu (bao thanh toán – factoring) hoặc tồn kho, thương phiếu, chấp nhận ngân hàng.</li></ul>` },
     { h: 'Ngân sách tiền mặt', html: `<ul><li><b>Tiền thu</b>: dựa vào doanh thu dự báo và kỳ thu tiền. Với kỳ thu tiền 45 ngày trong quý 90 ngày: thu được (90 − 45)/90 = 1/2 doanh thu quý này + khoản phải thu đầu quý.</li>
-      ${F('Tiền thu = Khoản phải thu đầu kỳ + (1 − ACP/90) × Doanh thu quý')}
+      ${F('Tiền thu = Khoản phải thu đầu kỳ + (1 − {ACP}/{90}) × Doanh thu quý')}
       <li><b>Tiền chi</b>: thanh toán cho nhà cung cấp (theo kỳ thanh toán), lương, thuế, chi phí khác, chi tiêu vốn, lãi vay và cổ tức.</li>
       <li>Số dư cuối kỳ = Số dư đầu kỳ + Dòng tiền vào ròng; so với số dư tối thiểu → thặng dư/thâm hụt lũy kế → kế hoạch vay ngắn hạn hoặc đầu tư tiền nhàn rỗi.</li></ul>` }
   ],

@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TÃ i chÃ­nh doanh nghiá»‡p â€“ Ã”n táº­p & Tráº¯c nghiá»‡m</title>
-<meta name="description" content="Ã”n táº­p TÃ i chÃ­nh doanh nghiá»‡p (Corporate Finance): lÃ½ thuyáº¿t theo chÆ°Æ¡ng, slide bÃ i giáº£ng Ä‘á»c ngoáº¡i tuyáº¿n, tráº¯c nghiá»‡m cháº¥m Ä‘iá»ƒm ngay vÃ  AI giáº£i thÃ­ch.">
+<title>Tài chính doanh nghiệp – Ôn tập & Trắc nghiệm</title>
+<meta name="description" content="Ôn tập Tài chính doanh nghiệp (Corporate Finance): lý thuyết theo chương, slide bài giảng đọc ngoại tuyến, trắc nghiệm chấm điểm ngay và AI giải thích.">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -14,8 +14,8 @@
 <meta name="apple-mobile-web-app-title" content="TCDN">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="styles.css">
-<script>/* Ãp dá»¥ng cháº¿ Ä‘á»™ sÃ¡ng/tá»‘i trÆ°á»›c khi váº½ trang Ä‘á»ƒ khÃ´ng bá»‹ nhÃ¡y */
-window.APP_VERSION = '1.1.1';
+<script>/* Áp dụng chế độ sáng/tối trước khi vẽ trang để không bị nháy */
+window.APP_VERSION = '1.1.2';
 (function () { var t = null; try { t = JSON.parse(localStorage.getItem('tcdn_theme')); } catch (e) {}
   if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', t); })();</script>
@@ -23,32 +23,32 @@ window.APP_VERSION = '1.1.1';
 <body>
 <header class="site-head">
   <div class="hd-in">
-    <button class="menu-btn" id="menuBtn" aria-label="Má»Ÿ menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="logo" href="#/"><span class="mark">TC</span><span class="lt"><b>TÃ i ChÃ­nh Doanh Nghiá»‡p</b><small>Corporate Finance Hub</small></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Mở menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="logo" href="#/"><span class="mark">TC</span><span class="lt"><b>Tài Chính Doanh Nghiệp</b><small>Corporate Finance Hub</small></span></a>
     <nav class="topnav" id="topnav"></nav>
     <div class="hd-right">
-      <label class="hsearch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="qinput" id="q" type="text" placeholder="TÃ¬m lÃ½ thuyáº¿t, cÃ¢u há»iâ€¦" aria-label="TÃ¬m kiáº¿m"></label>
-      <button class="themebtn" id="themeBtn" type="button" aria-label="Chuyá»ƒn cháº¿ Ä‘á»™ sÃ¡ng/tá»‘i" title="Cháº¿ Ä‘á»™ tá»‘i"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
-      <a class="btn ghost small aibtn" href="#/settings" id="aibtn"><span class="dot"></span><span class="lbl">CÃ i Ä‘áº·t AI</span></a>
+      <label class="hsearch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="qinput" id="q" type="text" placeholder="Tìm lý thuyết, câu hỏi…" aria-label="Tìm kiếm"></label>
+      <button class="themebtn" id="themeBtn" type="button" aria-label="Chuyển chế độ sáng/tối" title="Chế độ tối"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+      <a class="btn ghost small aibtn" href="#/settings" id="aibtn"><span class="dot"></span><span class="lbl">Cài đặt AI</span></a>
     </div>
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
 <aside class="drawer" id="sidebar">
-  <div class="brand"><a class="logo" href="#/"><span class="mark">TC</span><span class="lt"><b>TÃ i ChÃ­nh Doanh Nghiá»‡p</b><small class="credit">by <span style="color:var(--sage);font-weight:600">@nhuyng2701</span></small></span></a></div>
-  <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="qinput" type="text" placeholder="TÃ¬m lÃ½ thuyáº¿t, cÃ¢u há»iâ€¦" aria-label="TÃ¬m kiáº¿m"></label>
+  <div class="brand"><a class="logo" href="#/"><span class="mark">TC</span><span class="lt"><b>Tài Chính Doanh Nghiệp</b><small class="credit">by <span style="color:var(--sage);font-weight:600">@nhuyng2701</span></small></span></a></div>
+  <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="qinput" type="text" placeholder="Tìm lý thuyết, câu hỏi…" aria-label="Tìm kiếm"></label>
   <nav class="nav" id="nav"></nav>
   <div class="foot" id="aistatus"></div>
 </aside>
 <main class="main" id="main"></main>
 <footer class="site-foot">
   <div class="in">
-    <div style="flex:1;min-width:260px"><a class="logo" href="#/"><span class="mark">TC</span><span class="lt"><b>TÃ i ChÃ­nh Doanh Nghiá»‡p</b><small>Corporate Finance Hub</small></span></a>
-      <p>LÃ½ thuyáº¿t theo chÆ°Æ¡ng, slide bÃ i giáº£ng Ä‘á»c ngoáº¡i tuyáº¿n, tráº¯c nghiá»‡m cháº¥m Ä‘iá»ƒm ngay vÃ  AI giáº£i thÃ­ch tá»«ng bÆ°á»›c.</p></div>
-    <nav><b>Ã”n táº­p</b><a href="#/">Trang chá»§</a><a href="#/ch/ch1">Báº¯t Ä‘áº§u tá»« ChÆ°Æ¡ng 1</a><a href="#/docs">TÃ i liá»‡u</a><a href="#/exam">Luyá»‡n Ä‘á» tá»•ng há»£p</a><a href="#/history">Káº¿t quáº£ há»c táº­p</a></nav>
-    <nav><b>Dá»± Ã¡n</b><a href="https://github.com/nhuyng2701" target="_blank" rel="noopener">@nhuyng2701</a><a href="https://github.com/nhuyng2701/on-tap-tai-chinh-doanh-nghiep" target="_blank" rel="noopener">MÃ£ nguá»“n trÃªn GitHub</a><a href="#/settings">CÃ i Ä‘áº·t AI</a><a href="#/about">Giá»›i thiá»‡u</a></nav>
+    <div style="flex:1;min-width:260px"><a class="logo" href="#/"><span class="mark">TC</span><span class="lt"><b>Tài Chính Doanh Nghiệp</b><small>Corporate Finance Hub</small></span></a>
+      <p>Lý thuyết theo chương, slide bài giảng đọc ngoại tuyến, trắc nghiệm chấm điểm ngay và AI giải thích từng bước.</p></div>
+    <nav><b>Ôn tập</b><a href="#/">Trang chủ</a><a href="#/ch/ch1">Bắt đầu từ Chương 1</a><a href="#/docs">Tài liệu</a><a href="#/exam">Luyện đề tổng hợp</a><a href="#/history">Kết quả học tập</a></nav>
+    <nav><b>Dự án</b><a href="https://github.com/nhuyng2701" target="_blank" rel="noopener">@nhuyng2701</a><a href="https://github.com/nhuyng2701/on-tap-tai-chinh-doanh-nghiep" target="_blank" rel="noopener">Mã nguồn trên GitHub</a><a href="#/settings">Cài đặt AI</a><a href="#/about">Giới thiệu</a></nav>
   </div>
-  <div class="copy">Â© 2026 Â· Thá»±c hiá»‡n bá»Ÿi <a href="https://github.com/nhuyng2701" target="_blank" rel="noopener">@nhuyng2701</a></div>
+  <div class="copy">© 2026 · Thực hiện bởi <a href="https://github.com/nhuyng2701" target="_blank" rel="noopener">@nhuyng2701</a></div>
 </footer>
 <script src="data/_base.js"></script>
 <script src="data/ch01.js"></script>

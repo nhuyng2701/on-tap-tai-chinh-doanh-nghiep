@@ -5,22 +5,22 @@ CHAPTERS.push({
   theory: [
     { h: 'Cấu trúc vốn và giá trị doanh nghiệp', html: `${F('V = B + S  (giá trị doanh nghiệp = giá trị nợ + giá trị vốn cổ phần)')}
       <p>Cấu trúc vốn là sự kết hợp giữa nợ và vốn cổ phần. Nhà quản lý nên chọn cấu trúc vốn làm <b>tối đa hóa giá trị doanh nghiệp</b>, vì đó cũng là cấu trúc tốt nhất cho cổ đông. <b>Tái cấu trúc vốn</b>: thay đổi tỷ lệ nợ mà không đổi tài sản (vay nợ để mua lại cổ phần hoặc ngược lại).</p>` },
-    { h: 'Đòn bẩy tài chính, EPS và điểm hòa vốn EBIT', html: `${F('EPS = (EBIT − Lãi vay) × (1 − t<sub>c</sub>) / Số cổ phần')}
+    { h: 'Đòn bẩy tài chính, EPS và điểm hòa vốn EBIT', html: `${F('EPS = {(EBIT − Lãi vay) × (1 − t<sub>c</sub>)}/{Số cổ phần}')}
       <ul><li>Đòn bẩy tài chính <b>khuếch đại</b> biến động của EPS và ROE: EBIT tăng thì EPS tăng mạnh hơn, EBIT giảm thì EPS giảm mạnh hơn → rủi ro cổ đông tăng.</li>
       <li><b>Điểm hòa vốn EBIT</b>: mức EBIT tại đó EPS của các phương án tài trợ <b>bằng nhau</b>. Trên điểm hòa vốn, phương án dùng nhiều nợ cho EPS cao hơn; dưới điểm hòa vốn thì ngược lại.</li></ul>
-      ${F('(EBIT* − I<sub>1</sub>)(1 − t)/N<sub>1</sub> = (EBIT* − I<sub>2</sub>)(1 − t)/N<sub>2</sub>')}
+      ${F('Điểm hòa vốn EBIT*: {(EBIT* − I<sub>1</sub>)(1 − t)}/{N<sub>1</sub>} = {(EBIT* − I<sub>2</sub>)(1 − t)}/{N<sub>2</sub>}')}
       <p class="tip">Thuế suất không làm thay đổi điểm hòa vốn EBIT (vì (1 − t) xuất hiện ở cả hai vế).</p>` },
     { h: 'Đòn bẩy tự tạo (homemade leverage)', html: `<p>Nhà đầu tư cá nhân có thể <b>tự vay hoặc cho vay</b> để tạo ra (hoặc gỡ bỏ) đòn bẩy giống như doanh nghiệp. Ví dụ: công ty tăng nợ nhưng cổ đông thích cấu trúc không nợ → bán bớt cổ phần và cho vay số tiền đó (mua trái phiếu) theo đúng tỷ lệ nợ của công ty → dòng tiền như cũ.</p>
       <p>Vì nhà đầu tư tự sao chép được mọi cấu trúc vốn, cấu trúc vốn của doanh nghiệp <b>không liên quan</b> đến giá trị (trong thị trường hoàn hảo, không thuế).</p>` },
     { h: 'Định đề M&M khi không có thuế', html: `${F('Định đề I: V<sub>L</sub> = V<sub>U</sub>')}
       <p>Giá trị doanh nghiệp có vay nợ bằng giá trị doanh nghiệp không vay nợ → cấu trúc vốn không ảnh hưởng giá trị.</p>
-      ${F('Định đề II: R<sub>S</sub> = R<sub>0</sub> + (B/S)(R<sub>0</sub> − R<sub>B</sub>)')}
+      ${F('Định đề II: R<sub>S</sub> = R<sub>0</sub> + {B}/{S} × (R<sub>0</sub> − R<sub>B</sub>)')}
       <ul><li>Chi phí vốn cổ phần <b>tăng theo tỷ lệ nợ/VCSH</b> vì rủi ro của cổ đông tăng.</li><li>WACC = R<sub>0</sub> (không đổi): R<sub>WACC</sub> = [B/(B + S)]R<sub>B</sub> + [S/(B + S)]R<sub>S</sub>. Khi không vay nợ: R<sub>S</sub> = R<sub>0</sub> = WACC.</li>
       <li>Giả định: không thuế, không chi phí giao dịch, cá nhân và công ty vay cùng lãi suất.</li></ul>` },
     { h: 'Định đề M&M khi có thuế TNDN', html: `${F('Tấm chắn thuế lãi vay mỗi năm = t<sub>c</sub> × R<sub>B</sub> × B;  PV tấm chắn thuế (nợ vĩnh viễn) = t<sub>c</sub> × B')}
-      ${F('Định đề I: V<sub>L</sub> = V<sub>U</sub> + t<sub>c</sub>B,  với V<sub>U</sub> = EBIT(1 − t<sub>c</sub>) / R<sub>0</sub>')}
-      ${F('Định đề II: R<sub>S</sub> = R<sub>0</sub> + (B/S)(1 − t<sub>c</sub>)(R<sub>0</sub> − R<sub>B</sub>)')}
-      ${F('WACC = [B/V]·R<sub>B</sub>(1 − t<sub>c</sub>) + [S/V]·R<sub>S</sub> = R<sub>0</sub>(1 − t<sub>c</sub>·B/V)')}
+      ${F('Định đề I: V<sub>L</sub> = V<sub>U</sub> + t<sub>c</sub> × B;  V<sub>U</sub> = {EBIT × (1 − t<sub>c</sub>)}/{R<sub>0</sub>}')}
+      ${F('Định đề II: R<sub>S</sub> = R<sub>0</sub> + {B}/{S} × (1 − t<sub>c</sub>) × (R<sub>0</sub> − R<sub>B</sub>)')}
+      ${F('WACC = {B}/{V} × R<sub>B</sub> × (1 − t<sub>c</sub>) + {S}/{V} × R<sub>S</sub> = R<sub>0</sub> × (1 − t<sub>c</sub> × {B}/{V})')}
       <ul><li>Lãi vay được khấu trừ thuế → giá trị doanh nghiệp tăng theo nợ; WACC giảm khi tăng nợ.</li><li>Tấm chắn thuế là lý do chính khiến <b>chi phí nợ sau thuế</b> thấp hơn chi phí vốn cổ phần.</li>
       <li>Theo M&M có thuế, cấu trúc vốn tối ưu là gần 100% nợ – thực tế bị giới hạn bởi chi phí kiệt quệ tài chính (chương 17).</li></ul>` }
   ],

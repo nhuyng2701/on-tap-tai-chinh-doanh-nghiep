@@ -22,17 +22,17 @@ CHAPTERS.push({
       ['Giá thị trường trên giá trị sổ sách (M/B)', 'Giá thị trường mỗi CP / Giá trị sổ sách mỗi CP'], ['Tobin’s Q', 'Giá trị thị trường của TS / Chi phí thay thế TS'], ['EV/EBITDA', '(Vốn hóa + GTTT nợ − Tiền) / EBITDA']]) +
       `<p>Giá trị sổ sách mỗi cổ phiếu = Tổng VCSH / Số cổ phiếu lưu hành.</p>` },
     { h: 'Đẳng thức DuPont', html: `${F('ROE = Biên lợi nhuận × Vòng quay tổng tài sản × Hệ số nhân VCSH')}
-      ${F('ROE = (LNR/Doanh thu) × (Doanh thu/Tổng TS) × (Tổng TS/VCSH) = ROA × EM')}
+      ${F('ROE = {LNR}/{Doanh thu} × {Doanh thu}/{Tổng TS} × {Tổng TS}/{VCSH} = ROA × EM')}
       <p>ROE chịu tác động của 3 yếu tố: <b>hiệu quả hoạt động</b> (biên lợi nhuận), <b>hiệu quả sử dụng tài sản</b> (vòng quay tổng TS) và <b>đòn bẩy tài chính</b> (hệ số nhân VCSH). Từ ROA và tỷ lệ nợ: ROE = ROA / (1 − D/A).</p>` },
     { h: 'Mô hình kế hoạch tài chính – phương pháp tỷ lệ % doanh thu', html: `<ul><li>Bước 1: dự báo doanh thu (động lực chính). Các khoản mục <b>biến đổi tỷ lệ thuận với doanh thu</b>: chi phí, tài sản (nếu hoạt động hết công suất), khoản phải trả.</li>
       <li>Nợ vay (ngắn hạn, dài hạn) và vốn cổ phần thường <b>không</b> tự thay đổi theo doanh thu.</li>
       <li>Lợi nhuận giữ lại tăng = LNR dự phóng × tỷ lệ lợi nhuận giữ lại (b = 1 − tỷ lệ chi trả cổ tức).</li>
       <li><b>EFN (nhu cầu tài trợ bên ngoài)</b> = Tổng tài sản dự phóng − Tổng nợ và VCSH dự phóng (khi chưa huy động thêm).</li></ul>
-      ${F('EFN = (A/S)·ΔS − (Nợ tự phát/S)·ΔS − PM · S<sub>1</sub> · b')}
+      ${F('EFN = {A}/{S} × ΔS − {Nợ tự phát}/{S} × ΔS − PM × S<sub>1</sub> × b')}
       <p>Nếu doanh nghiệp chưa hoạt động hết công suất: doanh thu tối đa = Doanh thu hiện tại / % công suất; chỉ cần đầu tư thêm TSCĐ khi doanh thu vượt mức đó.</p>` },
-    { h: 'Tăng trưởng nội tại và tăng trưởng bền vững', html: `${F('Tỷ lệ tăng trưởng nội tại (IGR) = ROA × b / (1 − ROA × b)')}
+    { h: 'Tăng trưởng nội tại và tăng trưởng bền vững', html: `${F('Tỷ lệ tăng trưởng nội tại (IGR) = {ROA × b}/{1 − ROA × b}')}
       <p>IGR là tốc độ tăng trưởng tối đa <b>không cần bất kỳ nguồn tài trợ bên ngoài nào</b>.</p>
-      ${F('Tỷ lệ tăng trưởng bền vững (SGR) = ROE × b / (1 − ROE × b)')}
+      ${F('Tỷ lệ tăng trưởng bền vững (SGR) = {ROE × b}/{1 − ROE × b}')}
       <p>SGR là tốc độ tăng trưởng tối đa không phát hành thêm vốn cổ phần, <b>giữ nguyên tỷ lệ nợ/VCSH</b>. Các yếu tố quyết định SGR: biên lợi nhuận, chính sách cổ tức, chính sách tài trợ (D/E), vòng quay tổng tài sản.</p>
       <p class="tip">Nếu tốc độ tăng trưởng mục tiêu &gt; SGR, doanh nghiệp phải: phát hành cổ phần mới, tăng đòn bẩy, giảm cổ tức, tăng biên lợi nhuận hoặc tăng vòng quay tài sản.</p>` }
   ],

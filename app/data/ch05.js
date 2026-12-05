@@ -3,21 +3,21 @@ CHAPTERS.push({
   desc: 'NPV, thời gian hoàn vốn, hoàn vốn có chiết khấu, IRR và các hạn chế, IRR tăng thêm, chỉ số sinh lợi PI và phân bổ vốn.',
   docs: [{ type: 'Slide', file: 'C05 - NPV va cac quy tac dau tu.pdf' }],
   theory: [
-    { h: 'Giá trị hiện tại ròng (NPV)', html: `${F('NPV = −C<sub>0</sub> + Σ C<sub>t</sub> / (1 + r)<sup>t</sup>')}
+    { h: 'Giá trị hiện tại ròng (NPV)', html: `${F('NPV = −C<sub>0</sub> + Σ {C<sub>t</sub>}/{(1 + r)<sup>t</sup>}')}
       <p><b>Quy tắc:</b> chấp nhận dự án khi NPV &gt; 0; dự án loại trừ nhau → chọn NPV lớn nhất.</p>
       <p>Ba thuộc tính của NPV: (1) sử dụng <b>dòng tiền</b> (không phải lợi nhuận); (2) sử dụng <b>toàn bộ</b> dòng tiền của dự án; (3) <b>chiết khấu</b> dòng tiền đúng cách (giá trị thời gian của tiền). NPV là tiêu chuẩn phù hợp nhất với mục tiêu tối đa hóa giá trị cổ đông.</p>
       <p class="tip">Doanh nghiệp tìm thấy cơ hội NPV dương chủ yếu trong các <b>quyết định đầu tư vốn</b> (thị trường sản phẩm kém cạnh tranh hơn thị trường tài chính).</p>` },
     { h: 'Thời gian hoàn vốn (Payback period – PP)', html: `<p>Số năm cần thiết để dòng tiền tích lũy bù đắp vốn đầu tư ban đầu. Chấp nhận nếu PP ≤ mốc thời gian quy định.</p>
-      ${F('PP = Số năm trước khi hoàn vốn + Phần vốn chưa thu hồi / Dòng tiền năm hoàn vốn')}
+      ${F('PP = Số năm trước khi hoàn vốn + {Phần vốn chưa thu hồi}/{Dòng tiền năm hoàn vốn}')}
       <ul><li><b>Ưu điểm:</b> dễ hiểu, phản ánh tính thanh khoản, phù hợp quyết định nhỏ.</li><li><b>Nhược điểm:</b> bỏ qua giá trị thời gian của tiền; bỏ qua dòng tiền sau thời điểm hoàn vốn; mốc thời gian chọn chủ quan; thiên lệch chống lại dự án dài hạn (R&D).</li>
       <li><b>Hoàn vốn có chiết khấu:</b> dùng dòng tiền đã chiết khấu – khắc phục được giá trị thời gian nhưng vẫn bỏ qua dòng tiền sau mốc.</li></ul>` },
-    { h: 'Tỷ suất sinh lợi nội bộ (IRR)', html: `${F('IRR là r sao cho NPV = 0:  0 = −C<sub>0</sub> + Σ C<sub>t</sub>/(1 + IRR)<sup>t</sup>')}
+    { h: 'Tỷ suất sinh lợi nội bộ (IRR)', html: `${F('IRR là mức r làm NPV bằng 0: 0 = −C<sub>0</sub> + Σ {C<sub>t</sub>}/{(1 + IRR)<sup>t</sup>}')}
       <p><b>Quy tắc:</b> dự án đầu tư (dòng tiền ra trước) chấp nhận khi IRR &gt; tỷ suất chiết khấu (chi phí sử dụng vốn).</p>
       <p><b>Các vấn đề của IRR:</b></p><ul>
       <li><b>Dự án độc lập:</b> (1) dự án tài trợ – dòng tiền vào trước, ra sau: chấp nhận khi IRR &lt; r; (2) dòng tiền đổi dấu nhiều lần → <b>nhiều IRR</b> (dùng NPV hoặc MIRR).</li>
       <li><b>Dự án loại trừ nhau:</b> (1) <b>vấn đề quy mô</b>; (2) <b>vấn đề thời điểm</b> dòng tiền → IRR và NPV có thể xếp hạng khác nhau. Khắc phục: so sánh NPV, hoặc tính <b>IRR tăng thêm</b> (IRR của dòng tiền chênh lệch dự án lớn − dự án nhỏ): nếu IRR tăng thêm &gt; r → chọn dự án lớn.</li>
       <li>Ưu điểm: dễ diễn giải, có liên hệ chặt chẽ với NPV, cho kết quả giống NPV với dự án độc lập thông thường.</li></ul>` },
-    { h: 'Chỉ số sinh lợi (Profitability index – PI)', html: `${F('PI = PV dòng tiền tương lai / Vốn đầu tư ban đầu = 1 + NPV / C<sub>0</sub>')}
+    { h: 'Chỉ số sinh lợi (Profitability index – PI)', html: `${F('PI = {PV dòng tiền tương lai}/{Vốn đầu tư ban đầu} = 1 + {NPV}/{C<sub>0</sub>}')}
       <ul><li>Dự án độc lập: chấp nhận khi PI &gt; 1 (tương đương NPV &gt; 0).</li><li>Dự án loại trừ nhau: PI có thể sai do vấn đề quy mô → dùng NPV hoặc PI tăng thêm.</li>
       <li><b>Phân bổ vốn có giới hạn (capital rationing):</b> xếp hạng theo PI và chọn tổ hợp dự án có <b>tổng NPV lớn nhất</b> trong ngân sách cho phép.</li></ul>` },
     { h: 'Các tiêu chuẩn khác và so sánh', html: `${T(['Tiêu chuẩn', 'Giá trị thời gian của tiền', 'Toàn bộ dòng tiền', 'Ghi chú'], [

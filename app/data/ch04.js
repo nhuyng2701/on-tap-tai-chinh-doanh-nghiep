@@ -3,22 +3,22 @@ CHAPTERS.push({
   desc: 'FV, PV, ghép lãi nhiều kỳ, APR và EAR, ghép lãi liên tục, dòng tiền đều, dòng tiền đều vĩnh viễn và tăng trưởng.',
   docs: [{ type: 'Slide', file: 'C04 - Dinh gia dong tien chiet khau.pdf' }],
   theory: [
-    { h: 'Giá trị tương lai và giá trị hiện tại (một kỳ, nhiều kỳ)', html: `${F('FV = PV × (1 + r)<sup>t</sup>')}${F('PV = FV / (1 + r)<sup>t</sup>')}
+    { h: 'Giá trị tương lai và giá trị hiện tại (một kỳ, nhiều kỳ)', html: `${F('FV = PV × (1 + r)<sup>t</sup>')}${F('PV = {FV}/{(1 + r)<sup>t</sup>}')}
       <ul><li>(1 + r)<sup>t</sup> là <b>thừa số giá trị tương lai</b>; 1/(1 + r)<sup>t</sup> là <b>thừa số chiết khấu</b>. Thời gian t là số mũ.</li>
       <li><b>Lãi kép</b>: lãi được tính trên cả lãi đã nhận (lãi trên lãi). Vì vậy tăng gấp đôi thời gian thì số tiền lãi tăng <b>hơn</b> gấp đôi.</li>
       <li>Tìm lãi suất: r = (FV/PV)<sup>1/t</sup> − 1. Tìm số kỳ: t = ln(FV/PV) / ln(1 + r).</li>
       <li>Quy tắc 72: thời gian để tiền tăng gấp đôi ≈ 72 / (r × 100).</li></ul>` },
-    { h: 'Giá trị hiện tại ròng (NPV) và nhiều dòng tiền', html: `${F('NPV = −C<sub>0</sub> + Σ C<sub>t</sub>/(1 + r)<sup>t</sup>')}
+    { h: 'Giá trị hiện tại ròng (NPV) và nhiều dòng tiền', html: `${F('NPV = −C<sub>0</sub> + Σ {C<sub>t</sub>}/{(1 + r)<sup>t</sup>}')}
       <p>Với chuỗi dòng tiền không đều: chiết khấu từng dòng tiền về hiện tại rồi cộng lại (hoặc ghép lãi từng dòng tiền về thời điểm tương lai). Chấp nhận khoản đầu tư khi NPV &gt; 0.</p>` },
-    { h: 'Ghép lãi nhiều lần trong năm: APR và EAR', html: `${F('FV = C<sub>0</sub> × (1 + r/m)<sup>m·T</sup>')}${F('EAR = (1 + APR/m)<sup>m</sup> − 1')}
+    { h: 'Ghép lãi nhiều lần trong năm: APR và EAR', html: `${F('FV = C<sub>0</sub> × (1 + {r}/{m})<sup>m·T</sup>')}${F('EAR = (1 + {APR}/{m})<sup>m</sup> − 1')}
       <ul><li><b>APR (lãi suất công bố năm, stated rate)</b>: lãi suất danh nghĩa chưa tính ghép lãi. <b>EAR</b>: lãi suất thực tế sau khi tính ghép lãi – dùng để so sánh các khoản vay/đầu tư.</li>
       <li>Ghép lãi càng nhiều lần, EAR càng cao. Người đi vay chọn EAR thấp nhất; người gửi tiền chọn EAR cao nhất.</li></ul>
       ${F('Ghép lãi liên tục: FV = C<sub>0</sub> × e<sup>r·T</sup>;  EAR = e<sup>r</sup> − 1')}` },
-    { h: 'Dòng tiền đều vĩnh viễn (perpetuity)', html: `${F('PV = C / r')}${F('Tăng trưởng vĩnh viễn: PV = C<sub>1</sub> / (r − g),  với r &gt; g')}
+    { h: 'Dòng tiền đều vĩnh viễn (perpetuity)', html: `${F('Dòng tiền đều vĩnh viễn: PV = {C}/{r}')}${F('Tăng trưởng vĩnh viễn: PV = {C<sub>1</sub>}/{r − g},  với r &gt; g')}
       <ul><li>C<sub>1</sub> là dòng tiền <b>một kỳ sau</b> thời điểm định giá. Nếu dòng tiền đầu tiên xuất hiện ở năm 2 thì công thức cho giá trị tại năm 1, cần chiết khấu thêm 1 năm.</li>
       <li>Ví dụ: trái phiếu consol trả $50/năm mãi mãi, r = 2,9% → PV = 50/0,029 = $1.724,14.</li></ul>` },
-    { h: 'Dòng tiền đều (annuity)', html: `${F('PV = C × [1 − 1/(1 + r)<sup>T</sup>] / r')}${F('FV = C × [(1 + r)<sup>T</sup> − 1] / r')}
-      ${F('Dòng tiền đều tăng trưởng: PV = C<sub>1</sub>/(r − g) × [1 − ((1 + g)/(1 + r))<sup>T</sup>]')}
+    { h: 'Dòng tiền đều (annuity)', html: `${F('PV = C × {1 − {1}/{(1 + r)<sup>T</sup>}}/{r}')}${F('FV = C × {(1 + r)<sup>T</sup> − 1}/{r}')}
+      ${F('Dòng tiền đều tăng trưởng: PV = {C<sub>1</sub>}/{r − g} × [1 − ({1 + g}/{1 + r})<sup>T</sup>]')}
       <ul><li><b>Dòng tiền đều cuối kỳ</b> (ordinary annuity): khoản đầu tiên ở cuối kỳ 1. <b>Dòng tiền đều đầu kỳ</b> (annuity due) = dòng tiền đều cuối kỳ × (1 + r).</li>
       <li><b>Dòng tiền đều bị trì hoãn</b> (delayed annuity): nếu khoản đầu tiên nhận ở năm k thì công thức PV cho giá trị tại năm k − 1, sau đó chiết khấu thêm (k − 1) năm về hiện tại.</li>
       <li>Dòng tiền theo tháng: dùng r/12 và số kỳ = số năm × 12.</li></ul>

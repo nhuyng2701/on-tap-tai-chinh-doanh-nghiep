@@ -1,48 +1,48 @@
-﻿# Ã”n táº­p TÃ i chÃ­nh doanh nghiá»‡p â€“ Corporate Finance Hub
+# Ôn tập Tài chính doanh nghiệp – Corporate Finance Hub
 
-á»¨ng dá»¥ng Ã´n táº­p mÃ´n **TÃ i chÃ­nh doanh nghiá»‡p** (giÃ¡o trÃ¬nh *Corporate Finance* â€“ Ross, Westerfield, Jaffe) theo slide bÃ i giáº£ng cá»§a lá»›p. Thá»±c hiá»‡n bá»Ÿi [@nhuyng2701](https://github.com/nhuyng2701).
+Ứng dụng ôn tập môn **Tài chính doanh nghiệp** (giáo trình *Corporate Finance* – Ross, Westerfield, Jaffe) theo slide bài giảng của lớp. Thực hiện bởi [@nhuyng2701](https://github.com/nhuyng2701).
 
-- ðŸŒ **Báº£n web (iPhone / iPad / mÃ¡y tÃ­nh):** https://nhuyng2701.github.io/on-tap-tai-chinh-doanh-nghiep/
-- ðŸ’» **Báº£n Windows:** táº£i `OnTapTCDN-Setup.exe` á»Ÿ má»¥c [Releases](https://github.com/nhuyng2701/on-tap-tai-chinh-doanh-nghiep/releases/latest)
+- 🌐 **Bản web (iPhone / iPad / máy tính):** https://nhuyng2701.github.io/on-tap-tai-chinh-doanh-nghiep/
+- 💻 **Bản Windows:** tải `OnTapTCDN-Setup.exe` ở mục [Releases](https://github.com/nhuyng2701/on-tap-tai-chinh-doanh-nghiep/releases/latest)
 
-## TÃ­nh nÄƒng
-- **10 chÆ°Æ¡ng** (1, 2, 3, 4, 5, 15, 16, 19, 26, 28): lÃ½ thuyáº¿t tÃ³m táº¯t cÃ³ cÃ´ng thá»©c, báº£ng vÃ  máº¹o thi.
-- **286 cÃ¢u tráº¯c nghiá»‡m** cháº¥m Ä‘iá»ƒm ngay, cÃ³ Ä‘Ã¡p Ã¡n vÃ  lá»i giáº£i tá»«ng bÆ°á»›c:
-  - cÃ¢u há»i Quiz 1â€“7 trÃªn lá»›p (Ä‘Ã£ loáº¡i cÃ¢u trÃ¹ng, xáº¿p Ä‘Ãºng chÆ°Æ¡ng);
-  - bÃ i táº­p cuá»‘i chÆ°Æ¡ng chuyá»ƒn thÃ nh tráº¯c nghiá»‡m, **giá»¯ nguyÃªn báº£ng sá»‘ liá»‡u nhÆ° Ä‘á» gá»‘c**;
-  - cÃ¢u tá»± luyá»‡n cÃ¹ng dáº¡ng.
-- **Luyá»‡n Ä‘á» tá»•ng há»£p** cÃ³ Ä‘á»“ng há»“ Ä‘áº¿m ngÆ°á»£c, lÆ°u lá»‹ch sá»­ Ä‘iá»ƒm theo chÆ°Æ¡ng.
-- **AI giáº£i thÃ­ch** tá»«ng cÃ¢u vÃ  phÃ¢n tÃ­ch cáº£ bÃ i lÃ m, cÃ¢u tráº£ lá»i hiá»‡n dáº§n (streaming). Há»— trá»£ API key **Gemini (Google AI Studio), OpenAI, Claude, Groq, Grok**; tá»± thá»­ láº¡i khi mÃ¡y chá»§ quÃ¡ táº£i (503/529), tá»± chuyá»ƒn mÃ´ hÃ¬nh dá»± phÃ²ng khi háº¿t háº¡n má»©c (429 `limit: 0`); kiá»ƒm tra key nhanh (tá»‘i Ä‘a 8 giÃ¢y).
-- **Slide bÃ i giáº£ng PDF** Ä‘á»c ngay trong á»©ng dá»¥ng (pdf.js trÃªn iPhone/iPad), lÆ°u Ä‘á»ƒ Ä‘á»c khi khÃ´ng cÃ³ máº¡ng.
-- **TÃ i liá»‡u cá»§a tÃ´i:** táº£i lÃªn PDF/áº£nh (bÃ i giáº£i viáº¿t tay, ghi chÃ©p) cho tá»«ng chÆ°Æ¡ng.
-- Giao diá»‡n sÃ¡ng/tá»‘i, cÃ i Ä‘Æ°á»£c nhÆ° á»©ng dá»¥ng (PWA).
+## Tính năng
+- **10 chương** (1, 2, 3, 4, 5, 15, 16, 19, 26, 28): lý thuyết tóm tắt có công thức, bảng và mẹo thi.
+- **426 câu trắc nghiệm** chấm điểm ngay, có đáp án và lời giải từng bước:
+  - câu hỏi Quiz 1–7 trên lớp (đã loại câu trùng, xếp đúng chương);
+  - bài tập cuối chương chuyển thành trắc nghiệm, **giữ nguyên bảng số liệu như đề gốc**;
+  - câu tự luyện cùng dạng.
+- **Luyện đề tổng hợp** có đồng hồ đếm ngược, lưu lịch sử điểm theo chương.
+- **AI giải thích** từng câu và phân tích cả bài làm, câu trả lời hiện dần (streaming). Hỗ trợ API key **Gemini (Google AI Studio), OpenAI, Claude, Groq, Grok**; tự thử lại khi máy chủ quá tải (503/529), tự chuyển mô hình dự phòng khi hết hạn mức (429 `limit: 0`); kiểm tra key nhanh (tối đa 8 giây).
+- **Slide bài giảng PDF** đọc ngay trong ứng dụng (pdf.js trên iPhone/iPad), lưu để đọc khi không có mạng.
+- **Tài liệu của tôi:** tải lên PDF/ảnh (bài giải viết tay, ghi chép) cho từng chương.
+- Giao diện sáng/tối, cài được như ứng dụng (PWA).
 
-## Báº£n Windows
-Bá»™ cÃ i khÃ´ng cáº§n quyá»n quáº£n trá»‹:
-- cÃ i chÆ°Æ¡ng trÃ¬nh vÃ o `%LOCALAPPDATA%\Programs\OnTapTCDN`;
-- táº¡o thÆ° má»¥c dá»¯ liá»‡u `Documents\On tap TCDN` (tÃ i liá»‡u táº£i lÃªn trong `Tai lieu cua toi\<chÆ°Æ¡ng>`, káº¿t quáº£ há»c táº­p trong `du-lieu.json`);
-- táº¡o lá»‘i táº¯t trÃªn Desktop vÃ  Start Menu; gá»¡ cÃ i Ä‘áº·t trong *Settings â€º Apps* (dá»¯ liá»‡u trong Documents Ä‘Æ°á»£c giá»¯ láº¡i).
+## Bản Windows
+Bộ cài không cần quyền quản trị:
+- cài chương trình vào `%LOCALAPPDATA%\Programs\OnTapTCDN`;
+- tạo thư mục dữ liệu `Documents\On tap TCDN` (tài liệu tải lên trong `Tai lieu cua toi\<chương>`, kết quả học tập trong `du-lieu.json`);
+- tạo lối tắt trên Desktop và Start Menu; gỡ cài đặt trong *Settings › Apps* (dữ liệu trong Documents được giữ lại).
 
-á»¨ng dá»¥ng cháº¡y má»™t mÃ¡y chá»§ nhá» táº¡i `http://localhost:47321` vÃ  má»Ÿ cá»­a sá»• Microsoft Edge (hoáº·c Chrome) á»Ÿ cháº¿ Ä‘á»™ á»©ng dá»¥ng.
+Ứng dụng chạy một máy chủ nhỏ tại `http://localhost:47321` và mở cửa sổ Microsoft Edge (hoặc Chrome) ở chế độ ứng dụng.
 
-## DÃ¹ng trÃªn iPhone / iPad
-Má»Ÿ link báº£n web báº±ng Safari â†’ nÃºt **Chia sáº»** â†’ **ThÃªm vÃ o MÃ n hÃ¬nh chÃ­nh**. VÃ o **TÃ i liá»‡u** â†’ â€œLÆ°u táº¥t cáº£ slide Ä‘á»ƒ Ä‘á»c ngoáº¡i tuyáº¿nâ€.
+## Dùng trên iPhone / iPad
+Mở link bản web bằng Safari → nút **Chia sẻ** → **Thêm vào Màn hình chính**. Vào **Tài liệu** → “Lưu tất cả slide để đọc ngoại tuyến”.
 
-## Cáº¥u trÃºc mÃ£ nguá»“n
-| ÄÆ°á»ng dáº«n | Ná»™i dung |
+## Cấu trúc mã nguồn
+| Đường dẫn | Nội dung |
 |---|---|
-| `app/` | á»¨ng dá»¥ng web (HTML/CSS/JS thuáº§n, khÃ´ng cáº§n build) â€“ cÅ©ng lÃ  ná»™i dung GitHub Pages |
-| `app/data/chXX.js` | LÃ½ thuyáº¿t + cÃ¢u há»i tá»«ng chÆ°Æ¡ng (`Q(cÃ¢u há»i, lá»±a chá»n, Ä‘Ã¡p Ã¡n, giáº£i thÃ­ch, {src, cs})`) |
-| `app/docs/` | Slide bÃ i giáº£ng PDF |
+| `app/` | Ứng dụng web (HTML/CSS/JS thuần, không cần build) – cũng là nội dung GitHub Pages |
+| `app/data/chXX.js` | Lý thuyết + câu hỏi từng chương (`Q(câu hỏi, lựa chọn, đáp án, giải thích, {src, cs})`) |
+| `app/docs/` | Slide bài giảng PDF |
 | `app/vendor/` | pdf.js 4.10 (Apache-2.0) |
-| `src/Launcher.cs` | TrÃ¬nh khá»Ÿi cháº¡y Windows (mÃ¡y chá»§ localhost + cá»­a sá»• á»©ng dá»¥ng) |
-| `src/Setup.cs` | Bá»™ cÃ i Ä‘áº·t |
-| `src/build.bat` | BiÃªn dá»‹ch `dist\OnTapTCDN-Setup.exe` báº±ng .NET Framework cÃ³ sáºµn trÃªn Windows |
-| `src/publish-web.bat` | ÄÄƒng thÆ° má»¥c `app/` lÃªn nhÃ¡nh `gh-pages` |
+| `src/Launcher.cs` | Trình khởi chạy Windows (máy chủ localhost + cửa sổ ứng dụng) |
+| `src/Setup.cs` | Bộ cài đặt |
+| `src/build.bat` | Biên dịch `dist\OnTapTCDN-Setup.exe` bằng .NET Framework có sẵn trên Windows |
+| `src/publish-web.bat` | Đăng thư mục `app/` lên nhánh `gh-pages` |
 
-Cháº¡y thá»­ báº£n web trÃªn mÃ¡y: `OnTapTCDN.exe --server` rá»“i má»Ÿ http://localhost:47321/.
+Chạy thử bản web trên máy: `OnTapTCDN.exe --server` rồi mở http://localhost:47321/.
 
-## Ghi chÃº
-- Pháº§n lÃ½ thuyáº¿t lÃ  báº£n tÃ³m táº¯t theo khung giÃ¡o trÃ¬nh RWJ; hÃ£y Ä‘á»‘i chiáº¿u slide khi Ã´n thi.
-- API key chá»‰ lÆ°u trÃªn thiáº¿t bá»‹ cá»§a báº¡n vÃ  chá»‰ gá»­i tá»›i mÃ¡y chá»§ cá»§a nhÃ  cung cáº¥p tÆ°Æ¡ng á»©ng.
-- MÃ£ nguá»“n theo giáº¥y phÃ©p MIT. Slide bÃ i giáº£ng thuá»™c quyá»n cá»§a giáº£ng viÃªn, Ä‘Æ°á»£c Ä‘Äƒng kÃ¨m vá»›i sá»± cho phÃ©p.
+## Ghi chú
+- Phần lý thuyết là bản tóm tắt theo khung giáo trình RWJ; hãy đối chiếu slide khi ôn thi.
+- API key chỉ lưu trên thiết bị của bạn và chỉ gửi tới máy chủ của nhà cung cấp tương ứng.
+- Mã nguồn theo giấy phép MIT. Slide bài giảng thuộc quyền của giảng viên, được đăng kèm với sự cho phép.

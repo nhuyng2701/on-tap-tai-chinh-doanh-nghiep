@@ -1,9 +1,9 @@
-﻿// Bá»™ cÃ i Ä‘áº·t "Ã”n táº­p TÃ i chÃ­nh doanh nghiá»‡p" (@nhuyng2701)
-// GÃ³i kÃ¨m payload.zip (OnTapTCDN.exe + thÆ° má»¥c app) dÆ°á»›i dáº¡ng tÃ i nguyÃªn nhÃºng.
-// - CÃ i vÃ o %LOCALAPPDATA%\Programs\OnTapTCDN (khÃ´ng cáº§n quyá»n quáº£n trá»‹)
-// - Táº¡o thÆ° má»¥c dá»¯ liá»‡u trong Documents (máº·c Ä‘á»‹nh "On tap TCDN")
-// - Táº¡o lá»‘i táº¯t trÃªn Desktop vÃ  Start Menu, Ä‘Äƒng kÃ½ gá»¡ cÃ i Ä‘áº·t trong Settings â€º Apps
-// Cháº¡y vá»›i /uninstall Ä‘á»ƒ gá»¡ (giá»¯ nguyÃªn dá»¯ liá»‡u trong Documents).
+// Bộ cài đặt "Ôn tập Tài chính doanh nghiệp" (@nhuyng2701)
+// Gói kèm payload.zip (OnTapTCDN.exe + thư mục app) dưới dạng tài nguyên nhúng.
+// - Cài vào %LOCALAPPDATA%\Programs\OnTapTCDN (không cần quyền quản trị)
+// - Tạo thư mục dữ liệu trong Documents (mặc định "On tap TCDN")
+// - Tạo lối tắt trên Desktop và Start Menu, đăng ký gỡ cài đặt trong Settings › Apps
+// Chạy với /uninstall để gỡ (giữ nguyên dữ liệu trong Documents).
 using System;
 using System.Diagnostics;
 using System.Drawing;
@@ -15,17 +15,17 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("CÃ i Ä‘áº·t Ã”n táº­p TÃ i chÃ­nh doanh nghiá»‡p")]
-[assembly: AssemblyProduct("Ã”n táº­p TÃ i chÃ­nh doanh nghiá»‡p")]
+[assembly: AssemblyTitle("Cài đặt Ôn tập Tài chính doanh nghiệp")]
+[assembly: AssemblyProduct("Ôn tập Tài chính doanh nghiệp")]
 [assembly: AssemblyCompany("@nhuyng2701")]
-[assembly: AssemblyVersion("1.1.1.0")]
+[assembly: AssemblyVersion("1.1.2.0")]
 
 static class Setup
 {
-    const string APP = "Ã”n táº­p TÃ i chÃ­nh doanh nghiá»‡p";
+    const string APP = "Ôn tập Tài chính doanh nghiệp";
     const string KEY = "OnTapTCDN";
     const string EXE = "OnTapTCDN.exe";
-    const string VERSION = "1.1.1";
+    const string VERSION = "1.1.2";
     static readonly Color NAVY = Color.FromArgb(16, 48, 74), TEAL = Color.FromArgb(27, 110, 120);
 
     [STAThread]
@@ -51,19 +51,19 @@ static class Setup
         }
     }
 
-    // CÃ i Ä‘áº·t; bÃ¡o tiáº¿n Ä‘á»™ qua progress(0..100, thÃ´ng Ä‘iá»‡p)
+    // Cài đặt; báo tiến độ qua progress(0..100, thông điệp)
     public static void Install(string dir, string dataDir, bool desktop, Action<int, string> progress)
     {
-        progress(2, "Äang Ä‘Ã³ng á»©ng dá»¥ng cÅ© (náº¿u Ä‘ang má»Ÿ)â€¦");
+        progress(2, "Đang đóng ứng dụng cũ (nếu đang mở)…");
         KillRunning();
         Directory.CreateDirectory(dir);
-        // XÃ³a thÆ° má»¥c app cÅ© Ä‘á»ƒ khÃ´ng sÃ³t file cá»§a phiÃªn báº£n trÆ°á»›c
+        // Xóa thư mục app cũ để không sót file của phiên bản trước
         string oldApp = Path.Combine(dir, "app");
-        if (Directory.Exists(oldApp)) { progress(4, "Äang xÃ³a phiÃªn báº£n cÅ©â€¦"); try { Directory.Delete(oldApp, true); } catch { } }
+        if (Directory.Exists(oldApp)) { progress(4, "Đang xóa phiên bản cũ…"); try { Directory.Delete(oldApp, true); } catch { } }
 
         using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream("payload.zip"))
         {
-            if (s == null) throw new Exception("Bá»™ cÃ i bá»‹ há»ng: thiáº¿u payload.zip.");
+            if (s == null) throw new Exception("Bộ cài bị hỏng: thiếu payload.zip.");
             using (ZipArchive z = new ZipArchive(s, ZipArchiveMode.Read))
             {
                 int n = z.Entries.Count, i = 0;
@@ -75,7 +75,7 @@ static class Setup
                     if (!target.StartsWith(root, StringComparison.OrdinalIgnoreCase)) continue;
                     if (e.FullName.EndsWith("/")) { Directory.CreateDirectory(target); continue; }
                     Directory.CreateDirectory(Path.GetDirectoryName(target));
-                    progress(5 + 80 * i / n, "Äang chÃ©p " + e.Name + "â€¦");
+                    progress(5 + 80 * i / n, "Đang chép " + e.Name + "…");
                     for (int attempt = 0; ; attempt++)
                     {
                         try { e.ExtractToFile(target, true); break; }
@@ -84,26 +84,26 @@ static class Setup
                 }
             }
         }
-        progress(87, "Äang táº¡o thÆ° má»¥c dá»¯ liá»‡u trong Documentsâ€¦");
+        progress(87, "Đang tạo thư mục dữ liệu trong Documents…");
         Directory.CreateDirectory(Path.Combine(dataDir, "Tai lieu cua toi"));
         File.WriteAllText(Path.Combine(dir, "data-dir.txt"), dataDir, new UTF8Encoding(false));
         string readme = Path.Combine(dataDir, "DOC TOI.txt");
         File.WriteAllText(readme,
-            "ThÆ° má»¥c dá»¯ liá»‡u cá»§a á»©ng dá»¥ng " + APP + "\r\n\r\n" +
-            "- Tai lieu cua toi\\<chÆ°Æ¡ng>: tÃ i liá»‡u báº¡n táº£i lÃªn trong á»©ng dá»¥ng (PDF, áº£nh bÃ i giáº£i viáº¿t tayâ€¦).\r\n" +
-            "  Báº¡n cÅ©ng cÃ³ thá»ƒ chÃ©p file PDF/áº£nh trá»±c tiáº¿p vÃ o cÃ¡c thÆ° má»¥c nÃ y.\r\n" +
-            "- du-lieu.json: káº¿t quáº£ há»c táº­p, cÃ i Ä‘áº·t (bao gá»“m API key AI). Äá»«ng chia sáº» file nÃ y.\r\n\r\n" +
-            "Gá»¡ cÃ i Ä‘áº·t á»©ng dá»¥ng KHÃ”NG xÃ³a thÆ° má»¥c nÃ y.\r\n\r\nThá»±c hiá»‡n bá»Ÿi @nhuyng2701\r\n", new UTF8Encoding(true));
+            "Thư mục dữ liệu của ứng dụng " + APP + "\r\n\r\n" +
+            "- Tai lieu cua toi\\<chương>: tài liệu bạn tải lên trong ứng dụng (PDF, ảnh bài giải viết tay…).\r\n" +
+            "  Bạn cũng có thể chép file PDF/ảnh trực tiếp vào các thư mục này.\r\n" +
+            "- du-lieu.json: kết quả học tập, cài đặt (bao gồm API key AI). Đừng chia sẻ file này.\r\n\r\n" +
+            "Gỡ cài đặt ứng dụng KHÔNG xóa thư mục này.\r\n\r\nThực hiện bởi @nhuyng2701\r\n", new UTF8Encoding(true));
 
-        progress(90, "Äang táº¡o lá»‘i táº¯tâ€¦");
+        progress(90, "Đang tạo lối tắt…");
         string exe = Path.Combine(dir, EXE);
         string me = Application.ExecutablePath, un = Path.Combine(dir, "Uninstall.exe");
         if (!string.Equals(Path.GetFullPath(me), Path.GetFullPath(un), StringComparison.OrdinalIgnoreCase)) File.Copy(me, un, true);
-        Shortcut(StartLnk(), exe, dir, "Ã”n táº­p mÃ´n TÃ i chÃ­nh doanh nghiá»‡p");
-        if (desktop) Shortcut(DesktopLnk(), exe, dir, "Ã”n táº­p mÃ´n TÃ i chÃ­nh doanh nghiá»‡p");
+        Shortcut(StartLnk(), exe, dir, "Ôn tập môn Tài chính doanh nghiệp");
+        if (desktop) Shortcut(DesktopLnk(), exe, dir, "Ôn tập môn Tài chính doanh nghiệp");
         else if (File.Exists(DesktopLnk())) File.Delete(DesktopLnk());
 
-        progress(96, "Äang Ä‘Äƒng kÃ½ gá»¡ cÃ i Ä‘áº·tâ€¦");
+        progress(96, "Đang đăng ký gỡ cài đặt…");
         using (RegistryKey k = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\" + KEY))
         {
             k.SetValue("DisplayName", APP);
@@ -119,7 +119,7 @@ static class Setup
             long size = 0; foreach (FileInfo f in new DirectoryInfo(dir).GetFiles("*", SearchOption.AllDirectories)) size += f.Length;
             k.SetValue("EstimatedSize", (int)(size / 1024), RegistryValueKind.DWord);
         }
-        progress(100, "HoÃ n táº¥t!");
+        progress(100, "Hoàn tất!");
     }
 
     static void Shortcut(string lnk, string target, string workDir, string desc)
@@ -142,23 +142,23 @@ static class Setup
             if (k != null && k.GetValue("InstallLocation") != null) dir = (string)k.GetValue("InstallLocation");
         string dataDir = DefaultDataDir();
         try { string cfg = Path.Combine(dir, "data-dir.txt"); if (File.Exists(cfg)) dataDir = File.ReadAllText(cfg).Trim(); } catch { }
-        if (!silent && MessageBox.Show("Gá»¡ cÃ i Ä‘áº·t " + APP + "?\n\nDá»¯ liá»‡u cá»§a báº¡n trong\n" + dataDir + "\nsáº½ Ä‘Æ°á»£c giá»¯ láº¡i.", "Gá»¡ cÃ i Ä‘áº·t", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+        if (!silent && MessageBox.Show("Gỡ cài đặt " + APP + "?\n\nDữ liệu của bạn trong\n" + dataDir + "\nsẽ được giữ lại.", "Gỡ cài đặt", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
         KillRunning();
         try { if (File.Exists(DesktopLnk())) File.Delete(DesktopLnk()); } catch { }
         try { if (File.Exists(StartLnk())) File.Delete(StartLnk()); } catch { }
         try { Registry.CurrentUser.DeleteSubKeyTree(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\" + KEY, false); } catch { }
         try { string prof = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), KEY); if (Directory.Exists(prof)) Directory.Delete(prof, true); } catch { }
-        // Uninstall.exe Ä‘ang cháº¡y tá»« thÆ° má»¥c cÃ i: nhá» cmd xÃ³a sau khi thoÃ¡t
+        // Uninstall.exe đang chạy từ thư mục cài: nhờ cmd xóa sau khi thoát
         if (Directory.Exists(dir) && dir.IndexOf(KEY, StringComparison.OrdinalIgnoreCase) >= 0)
         {
             ProcessStartInfo si = new ProcessStartInfo("cmd.exe", "/c ping 127.0.0.1 -n 3 >nul & rmdir /s /q \"" + dir + "\"");
             si.CreateNoWindow = true; si.UseShellExecute = false; si.WindowStyle = ProcessWindowStyle.Hidden;
             Process.Start(si);
         }
-        if (!silent) MessageBox.Show("ÄÃ£ gá»¡ cÃ i Ä‘áº·t. Dá»¯ liá»‡u há»c táº­p váº«n náº±m trong:\n" + dataDir, APP, MessageBoxButtons.OK, MessageBoxIcon.Information);
+        if (!silent) MessageBox.Show("Đã gỡ cài đặt. Dữ liệu học tập vẫn nằm trong:\n" + dataDir, APP, MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
-    // ===================== Giao diá»‡n cÃ i Ä‘áº·t =====================
+    // ===================== Giao diện cài đặt =====================
     class InstallForm : Form
     {
         TextBox tDir, tData; CheckBox cDesk, cRun; Button bGo, bCancel; ProgressBar bar; Label lStat;
@@ -166,7 +166,7 @@ static class Setup
 
         public InstallForm()
         {
-            Text = "CÃ i Ä‘áº·t " + APP; Font = new Font("Segoe UI", 9.5f);
+            Text = "Cài đặt " + APP; Font = new Font("Segoe UI", 9.5f);
             FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false; StartPosition = FormStartPosition.CenterScreen;
             ClientSize = new Size(560, 420); BackColor = Color.White; AutoScaleMode = AutoScaleMode.Dpi;
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
@@ -179,28 +179,28 @@ static class Setup
                 e.Graphics.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
                 using (Font f1 = new Font("Segoe UI Semibold", 16f)) e.Graphics.DrawString(APP, f1, Brushes.White, 22, 18);
                 using (Font f2 = new Font("Segoe UI", 9.5f)) using (Brush b2 = new SolidBrush(Color.FromArgb(200, 225, 230)))
-                    e.Graphics.DrawString("Corporate Finance Hub Â· phiÃªn báº£n " + VERSION + " Â· @nhuyng2701", f2, b2, 24, 56);
+                    e.Graphics.DrawString("Corporate Finance Hub · phiên bản " + VERSION + " · @nhuyng2701", f2, b2, 24, 56);
             };
             Controls.Add(head);
 
             int y = 112;
-            Controls.Add(Lbl("ThÆ° má»¥c cÃ i Ä‘áº·t chÆ°Æ¡ng trÃ¬nh:", 22, y)); y += 22;
+            Controls.Add(Lbl("Thư mục cài đặt chương trình:", 22, y)); y += 22;
             tDir = new TextBox(); tDir.Bounds = new Rectangle(24, y, 420, 26); tDir.Text = DefaultInstallDir(); Controls.Add(tDir);
             Controls.Add(Browse(452, y - 1, tDir)); y += 38;
-            Controls.Add(Lbl("ThÆ° má»¥c dá»¯ liá»‡u (tÃ i liá»‡u táº£i lÃªn, káº¿t quáº£ há»c táº­p):", 22, y)); y += 22;
+            Controls.Add(Lbl("Thư mục dữ liệu (tài liệu tải lên, kết quả học tập):", 22, y)); y += 22;
             tData = new TextBox(); tData.Bounds = new Rectangle(24, y, 420, 26); tData.Text = DefaultDataDir(); Controls.Add(tData);
             Controls.Add(Browse(452, y - 1, tData)); y += 40;
-            cDesk = new CheckBox(); cDesk.Text = "Táº¡o lá»‘i táº¯t trÃªn Desktop"; cDesk.Checked = true; cDesk.Bounds = new Rectangle(24, y, 400, 24); Controls.Add(cDesk); y += 26;
-            cRun = new CheckBox(); cRun.Text = "Má»Ÿ á»©ng dá»¥ng sau khi cÃ i xong"; cRun.Checked = true; cRun.Bounds = new Rectangle(24, y, 400, 24); Controls.Add(cRun); y += 36;
+            cDesk = new CheckBox(); cDesk.Text = "Tạo lối tắt trên Desktop"; cDesk.Checked = true; cDesk.Bounds = new Rectangle(24, y, 400, 24); Controls.Add(cDesk); y += 26;
+            cRun = new CheckBox(); cRun.Text = "Mở ứng dụng sau khi cài xong"; cRun.Checked = true; cRun.Bounds = new Rectangle(24, y, 400, 24); Controls.Add(cRun); y += 36;
             bar = new ProgressBar(); bar.Bounds = new Rectangle(24, y, 512, 16); Controls.Add(bar); y += 22;
             lStat = new Label(); lStat.Bounds = new Rectangle(22, y, 516, 22); lStat.ForeColor = Color.DimGray;
-            lStat.Text = "Cáº§n khoáº£ng 80 MB dung lÆ°á»£ng trá»‘ng. KhÃ´ng cáº§n quyá»n quáº£n trá»‹."; Controls.Add(lStat);
+            lStat.Text = "Cần khoảng 80 MB dung lượng trống. Không cần quyền quản trị."; Controls.Add(lStat);
 
-            bGo = new Button(); bGo.Text = "CÃ i Ä‘áº·t"; bGo.Bounds = new Rectangle(330, 368, 100, 34);
+            bGo = new Button(); bGo.Text = "Cài đặt"; bGo.Bounds = new Rectangle(330, 368, 100, 34);
             bGo.BackColor = TEAL; bGo.ForeColor = Color.White; bGo.FlatStyle = FlatStyle.Flat; bGo.FlatAppearance.BorderSize = 0;
             bGo.Click += delegate { if (done) { Close(); return; } Go(); };
             Controls.Add(bGo); AcceptButton = bGo;
-            bCancel = new Button(); bCancel.Text = "Há»§y"; bCancel.Bounds = new Rectangle(438, 368, 98, 34); bCancel.Click += delegate { Close(); };
+            bCancel = new Button(); bCancel.Text = "Hủy"; bCancel.Bounds = new Rectangle(438, 368, 98, 34); bCancel.Click += delegate { Close(); };
             Controls.Add(bCancel);
         }
 
@@ -208,7 +208,7 @@ static class Setup
 
         static Button Browse(int x, int y, TextBox tb)
         {
-            Button b = new Button(); b.Text = "Chá»nâ€¦"; b.Bounds = new Rectangle(x, y, 84, 28);
+            Button b = new Button(); b.Text = "Chọn…"; b.Bounds = new Rectangle(x, y, 84, 28);
             b.Click += delegate
             {
                 using (FolderBrowserDialog d = new FolderBrowserDialog())
@@ -227,7 +227,7 @@ static class Setup
         void Go()
         {
             string dir = tDir.Text.Trim(), data = tData.Text.Trim();
-            if (dir.Length == 0 || data.Length == 0) { MessageBox.Show("HÃ£y chá»n thÆ° má»¥c."); return; }
+            if (dir.Length == 0 || data.Length == 0) { MessageBox.Show("Hãy chọn thư mục."); return; }
             bGo.Enabled = false; bCancel.Enabled = false; tDir.Enabled = tData.Enabled = cDesk.Enabled = false;
             bool desk = cDesk.Checked;
             Thread t = new Thread(delegate ()
@@ -238,7 +238,7 @@ static class Setup
                     BeginInvoke((Action)delegate
                     {
                         done = true; bGo.Text = "Xong"; bGo.Enabled = true; lStat.ForeColor = TEAL;
-                        lStat.Text = "ÄÃ£ cÃ i xong! Dá»¯ liá»‡u lÆ°u táº¡i " + data;
+                        lStat.Text = "Đã cài xong! Dữ liệu lưu tại " + data;
                         if (cRun.Checked) { try { Process.Start(Path.Combine(dir, EXE)); } catch { } Close(); }
                     });
                 }
@@ -246,9 +246,9 @@ static class Setup
                 {
                     BeginInvoke((Action)delegate
                     {
-                        lStat.ForeColor = Color.Firebrick; lStat.Text = "Lá»—i: " + ex.Message;
+                        lStat.ForeColor = Color.Firebrick; lStat.Text = "Lỗi: " + ex.Message;
                         bGo.Enabled = true; bCancel.Enabled = true; tDir.Enabled = tData.Enabled = cDesk.Enabled = true;
-                        MessageBox.Show("CÃ i Ä‘áº·t khÃ´ng thÃ nh cÃ´ng:\n" + ex.Message, "Lá»—i", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("Cài đặt không thành công:\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     });
                 }
             });
