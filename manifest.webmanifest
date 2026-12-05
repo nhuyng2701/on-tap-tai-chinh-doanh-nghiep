@@ -1,0 +1,17 @@
+{
+  "name": "Ôn tập Tài chính doanh nghiệp",
+  "short_name": "TCDN",
+  "description": "Lý thuyết theo chương, slide bài giảng đọc ngoại tuyến, trắc nghiệm chấm điểm ngay và AI giải thích.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f7f9",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
