@@ -1,0 +1,19 @@
+# Tiến độ xây dựng app "Ôn tập Tài chính doanh nghiệp"
+
+Ghi lại để tiếp tục nếu phiên làm việc bị gián đoạn (hết lượt dùng).
+
+## Quyết định đã chốt
+- Thư mục dự án: `TaiChinhDoanhNghiep/` (cạnh app Kế toán tài chính cũ), repo GitHub mới `nhuyng2701/on-tap-tai-chinh-doanh-nghiep`.
+- Kiến trúc: HTML/CSS/JS thuần trong `app/` (PWA, GitHub Pages nhánh gh-pages) + `src/Launcher.cs` (máy chủ localhost cổng 47321 + mở Edge/Chrome chế độ app) + `src/Setup.cs` (bộ cài, shortcut Desktop, dữ liệu ở Documents\On tap TCDN).
+- Chỉ trắc nghiệm. Bài tập tự luận trong "Cau hoi TCDN.txt" chuyển thành nhóm câu trắc nghiệm có bảng số liệu (case).
+- AI: Claude, OpenAI, Gemini, Groq, Grok; trả lời dạng luồng; tự thử lại + đổi mô hình khi 429/5xx.
+- Slide PDF (9 file, đã đổi tên) nằm trong `app/docs/`, đăng kèm repo (người dùng đã xin phép).
+- Phụ lục môn KT162 trong file quiz: KHÔNG đưa vào.
+
+## Các bước
+- [x] Chép PDF vào app/docs, tính đáp án các câu quiz & bài tập
+- [x] Viết data/ch01..ch28.js (10 chương: 1,2,3,4,5,15,16,19,26,28)
+- [x] app.js, index.html, sw.js, manifest
+- [x] Launcher.cs, Setup.cs, build.bat (distOnTapTCDN-Setup.exe)
+- [x] Thử trên trình duyệt (desktop, iPhone, tối, PDF, upload, AI retry giả lập)
+- [ ] GitHub repo, Pages, Release
