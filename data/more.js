@@ -79,6 +79,7 @@
     Q('Dòng tiền vĩnh viễn $100/năm, khoản đầu tiên nhận vào cuối năm 5; lãi suất 10%. Giá trị hiện tại là:', ['$1.000,00', '$683,01', '$620,92', '$751,31'], 1, 'Giá trị tại cuối năm 4 = 100/0,10 = 1.000 → PV = 1.000/1,1<sup>4</sup> = <b>683,01</b>.'),
     Q('Giá trị hiện tại của $10.000 nhận sau 6 năm, lãi suất 8% ghép lãi liên tục là:', ['$6.301,70', '$6.187,83', '$5.200,00', '$6.274,12'], 1, 'PV = 10.000 × e<sup>−0,08×6</sup> = 10.000 × e<sup>−0,48</sup> = <b>6.187,83</b>.'),
     Q('Đầu tư $2.000 hôm nay, sau 7 năm nhận $3.500. Lãi suất ngầm định là:', ['7,50%', '8,32%', '10,71%', '5,36%'], 1, 'r = (3.500/2.000)<sup>1/7</sup> − 1 = <b>8,32%</b>.'),
+    Q('Bạn sẽ nhận $5.000 mỗi năm, khoản đầu tiên vào cuối năm 3 và khoản cuối cùng vào cuối năm 7; lãi suất 10%/năm. Giá trị hiện tại của dòng tiền này là:', ['$18.953,93', '$15.664,41', '$14.240,37', '$17.230,85'], 1, 'Dòng tiền đều trì hoãn: t = y − x + 1 = 7 − 3 + 1 = 5 khoản; k = y − t = 2 năm.<br>PV = 5.000 × [1 − 1,1<sup>−5</sup>]/0,1 × 1,1<sup>−2</sup> = 18.953,93 / 1,21 = <b>15.664,41</b>.'),
     Q('Khi lãi suất chiết khấu tăng, giá trị hiện tại của một dòng tiền tương lai cố định sẽ:', ['Tăng', 'Giảm', 'Không đổi', 'Tăng rồi giảm'], 1, 'PV = FV/(1 + r)<sup>t</sup>: r tăng → mẫu số tăng → <b>PV giảm</b>.')
   ]);
 
