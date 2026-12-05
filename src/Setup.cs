@@ -18,14 +18,14 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Cài đặt Ôn tập Tài chính doanh nghiệp")]
 [assembly: AssemblyProduct("Ôn tập Tài chính doanh nghiệp")]
 [assembly: AssemblyCompany("@nhuyng2701")]
-[assembly: AssemblyVersion("1.1.5.0")]
+[assembly: AssemblyVersion("1.1.6.0")]
 
 static class Setup
 {
     const string APP = "Ôn tập Tài chính doanh nghiệp";
     const string KEY = "OnTapTCDN";
     const string EXE = "OnTapTCDN.exe";
-    const string VERSION = "1.1.5";
+    const string VERSION = "1.1.6";
     static readonly Color NAVY = Color.FromArgb(16, 48, 74), TEAL = Color.FromArgb(27, 110, 120);
 
     [STAThread]
