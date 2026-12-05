@@ -143,8 +143,8 @@
 
   /* ===================== CHƯƠNG 15 ===================== */
   add('ch15', [
-    Q('Công ty có 600.000 cổ phiếu lưu hành, bầu 5 ghế HĐQT theo biểu quyết tích lũy. Số cổ phiếu tối thiểu để chắc chắn có 1 ghế là:', ['100.001', '120.001', '300.001', '150.001'], 0, 'Số cổ phiếu cần = N/(S + 1) + 1 = 600.000/6 + 1 = <b>100.001</b>.'),
-    Q('Theo biểu quyết thông thường (straight voting), để chắc chắn giành được TẤT CẢ các ghế, cổ đông cần sở hữu:', ['20% cổ phiếu + 1', '50% cổ phiếu + 1', '75% cổ phiếu', '1/(S + 1) cổ phiếu'], 1, 'Mỗi ghế được bầu riêng; ai nắm <b>50% + 1</b> cổ phiếu sẽ thắng tất cả các ghế.'),
+    Q('Công ty có 600.000 cổ phiếu lưu hành, bầu 5 ghế HĐQT theo biểu quyết tích lũy. Số cổ phiếu tối thiểu để chắc chắn có 1 ghế là:', ['100.001', '120.001', '300.001', '150.001'], 0, 'Số cổ phiếu cần = S × N/(M + 1) + 1 = 600.000 × 1/6 + 1 = <b>100.001</b>.'),
+    Q('Theo biểu quyết thông thường (straight voting), để chắc chắn giành được TẤT CẢ các ghế, cổ đông cần sở hữu:', ['20% cổ phiếu + 1', '50% cổ phiếu + 1', '75% cổ phiếu', 'N/(M + 1) cổ phiếu'], 1, 'Mỗi ghế được bầu riêng; ai nắm <b>50% + 1</b> cổ phiếu sẽ thắng tất cả các ghế.'),
     Q('Cổ phiếu ưu đãi trả cổ tức cố định $6/năm vĩnh viễn, tỷ suất sinh lợi yêu cầu 8%. Giá cổ phiếu ưu đãi là:', ['$48,00', '$75,00', '$80,00', '$64,80'], 1, 'Cổ phiếu ưu đãi là dòng tiền vĩnh viễn: P = D/r = 6/0,08 = <b>75</b>.'),
     Q('Công ty phát hành 50.000 cổ phiếu mệnh giá $0,50 với giá $20/cổ phiếu. Tài khoản cổ phiếu phổ thông và thặng dư vốn tăng lần lượt:', ['$25.000 và $975.000', '$1.000.000 và $0', '$975.000 và $25.000', '$50.000 và $950.000'], 0, 'Cổ phiếu phổ thông = 50.000 × 0,5 = <b>25.000</b>; Thặng dư vốn = 50.000 × (20 − 0,5) = <b>975.000</b>.'),
     Q('VCSH gồm cổ phiếu phổ thông $200.000, thặng dư vốn $1.300.000, lợi nhuận giữ lại $2.500.000; có 400.000 cổ phiếu lưu hành. Giá trị sổ sách mỗi cổ phiếu là:', ['$3,75', '$10,00', '$6,25', '$0,50'], 1, 'BVPS = (200.000 + 1.300.000 + 2.500.000)/400.000 = 4.000.000/400.000 = <b>10</b>.'),
@@ -155,6 +155,11 @@
     Q('Về thứ tự ưu tiên khi thanh lý, cổ đông ưu đãi:', ['Được ưu tiên trước chủ nợ', 'Được ưu tiên sau chủ nợ nhưng trước cổ đông phổ thông', 'Ngang hàng cổ đông phổ thông', 'Không được nhận gì'], 1, 'Thứ tự: chủ nợ → <b>cổ đông ưu đãi</b> → cổ đông phổ thông.'),
     Q('Cổ tức ưu đãi khác lãi vay ở điểm:', ['Cổ tức ưu đãi được khấu trừ thuế', 'Không trả cổ tức ưu đãi không làm công ty bị phá sản', 'Cổ tức ưu đãi luôn tích lũy', 'Cổ tức ưu đãi phải trả trước lãi vay'], 1, 'Không trả cổ tức ưu đãi <b>không phải là vỡ nợ</b>; còn không trả lãi vay là vỡ nợ. Cổ tức ưu đãi không được khấu trừ thuế.'),
     Q('Nhận định nào đúng về cấu trúc tài trợ dài hạn của doanh nghiệp (theo số liệu thực tế)?', ['Phát hành cổ phiếu mới là nguồn tài trợ lớn nhất', 'Nguồn nội bộ (lợi nhuận giữ lại + khấu hao) chiếm phần lớn; phần thiếu chủ yếu bù bằng nợ', 'Doanh nghiệp hầu như không vay nợ', 'Nợ ngắn hạn là nguồn tài trợ chính cho chi tiêu vốn'], 1, 'Dòng tiền nội bộ tài trợ phần lớn chi tiêu vốn; thâm hụt tài chính được bù chủ yếu bằng <b>vay nợ</b>; phát hành cổ phiếu ròng thường nhỏ, thậm chí âm do mua lại cổ phiếu.')
+  ]);
+  add('ch15', [
+    Q('Công ty có 750.000 cổ phiếu lưu hành, bầu 7 ghế HĐQT theo bầu dồn phiếu. Số cổ phiếu tối thiểu để chắc chắn giành 3 ghế là:', ['281.251', '93.751', '321.430', '375.001'], 0, 'Số CP tối thiểu = S × N/(M + 1) + 1 = 750.000 × 3/8 + 1 = <b>281.251</b>.'),
+    Q('Bầu dồn phiếu 9 ghế HĐQT. Tỷ lệ cổ phần tối thiểu để đảm bảo giành 2 ghế là:', ['20%', '22,22%', '10%', '50%'], 0, '%X = N/(M + 1) = 2/10 = <b>20%</b>.'),
+    Q('Công ty có 400.000 cổ phiếu lưu hành, bầu theo phương thức thông thường. Số cổ phiếu tối thiểu để đảm bảo trúng cử 1 ghế là:', ['200.001', '100.001', '400.000', '80.001'], 0, 'Bầu thông thường: %X = 50% × S + 1 = 200.000 + 1 = <b>200.001</b> cổ phiếu.')
   ]);
 
   /* ===================== CHƯƠNG 16 ===================== */
