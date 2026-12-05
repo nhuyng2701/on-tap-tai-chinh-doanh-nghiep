@@ -6,7 +6,7 @@ CHAPTERS.push({
     { h: 'Báo cáo tài chính chuẩn hóa', html: `<ul><li><b>BCTC theo tỷ trọng (common-size):</b> Bảng CĐKT – mọi khoản mục tính theo % <b>tổng tài sản</b>; Báo cáo thu nhập – mọi khoản mục tính theo % <b>doanh thu</b>. Giúp so sánh doanh nghiệp có quy mô khác nhau.</li>
       <li><b>BCTC theo năm gốc (common–base year):</b> chia mỗi khoản mục cho giá trị năm gốc → phân tích xu hướng.</li>
       <li>BCTC là cơ sở để đánh giá hiệu quả hoạt động trong quá khứ, lập kế hoạch tương lai và cung cấp thông tin cho chủ nợ, nhà đầu tư.</li></ul>` },
-    { h: 'Tỷ số thanh khoản ngắn hạn', html: T(['Tỷ số', 'Công thức'], [
+    { h: 'Tỷ số khả năng thanh toán ngắn hạn (thanh khoản)', html: T(['Tỷ số', 'Công thức'], [
       ['Thanh toán hiện hành (current ratio)', 'TSNH / Nợ NH'], ['Thanh toán nhanh (quick ratio)', '(TSNH − Hàng tồn kho) / Nợ NH'], ['Thanh toán tiền mặt (cash ratio)', 'Tiền mặt / Nợ NH'],
       ['NWC trên tổng tài sản', 'NWC / Tổng tài sản'], ['Khoảng thời gian (interval measure)', 'TSNH / Chi phí hoạt động bình quân mỗi ngày']]) +
       `<p class="tip"><b>Tỷ số thanh khoản quá cao chưa chắc đã tốt</b> – cần xem tài sản ngắn hạn lớn vì đâu:</p>
@@ -36,7 +36,9 @@ CHAPTERS.push({
       <li>Nợ vay (ngắn hạn, dài hạn) và vốn cổ phần thường <b>không</b> tự thay đổi theo doanh thu.</li>
       <li>Lợi nhuận giữ lại tăng = LNR dự phóng × tỷ lệ lợi nhuận giữ lại (b = 1 − tỷ lệ chi trả cổ tức).</li>
       <li><b>EFN (nhu cầu tài trợ bên ngoài)</b> = Tổng tài sản dự phóng − Tổng nợ và VCSH dự phóng (khi chưa huy động thêm).</li></ul>
-      ${F('EFN = {A}/{S} × ΔS − {Nợ tự phát}/{S} × ΔS − PM × S<sub>1</sub> × b')}
+      ${F('EFN = [{Tài sản − Nợ phát sinh}/{Doanh thu}] × ΔDoanh thu − Biên lợi nhuận × Doanh thu dự phóng × % Lợi nhuận giữ lại')}
+      <p>Nợ phát sinh (nợ tự phát): khoản phải trả, chi phí phải trả… tăng tự động theo doanh thu. Biên lợi nhuận × Doanh thu dự phóng = LNR dự phóng; % lợi nhuận giữ lại = b = 1 − tỷ lệ chi trả cổ tức. Viết gọn: EFN = (A − L)/S × ΔS − PM × S<sub>1</sub> × b.</p>
+      <p>Ví dụ: doanh thu $10.000 tăng 20%; tài sản = 80% doanh thu, nợ phát sinh = 10% doanh thu; biên lợi nhuận 5%; chi trả cổ tức 40%. EFN = (80% − 10%) × 2.000 − 5% × 12.000 × 60% = 1.400 − 360 = <b>$1.040</b>.</p>
       <p>Nếu doanh nghiệp chưa hoạt động hết công suất: doanh thu tối đa = Doanh thu hiện tại / % công suất; chỉ cần đầu tư thêm TSCĐ khi doanh thu vượt mức đó.</p>` },
     { h: 'Tăng trưởng nội tại và tăng trưởng bền vững', html: `${F('Tỷ lệ tăng trưởng nội tại (IGR) = {ROA × b}/{1 − ROA × b}')}
       <p>IGR là tốc độ tăng trưởng tối đa <b>không cần bất kỳ nguồn tài trợ bên ngoài nào</b>.</p>
