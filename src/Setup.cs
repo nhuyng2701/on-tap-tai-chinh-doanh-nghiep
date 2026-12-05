@@ -10,6 +10,8 @@ using System.Drawing;
 using System.IO;
 using System.IO.Compression;
 using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.ComTypes;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
@@ -33,8 +35,23 @@ static class Setup
     {
         Application.EnableVisualStyles();
         bool un = false, silent = false;
-        foreach (string a in args) { string l = a.ToLowerInvariant(); if (l == "/uninstall") un = true; if (l == "/s" || l == "/silent") silent = true; }
+        string dir = DefaultInstallDir(), data = DefaultDataDir();
+        foreach (string a in args)
+        {
+            string l = a.ToLowerInvariant();
+            if (l == "/uninstall") un = true;
+            if (l == "/s" || l == "/silent") silent = true;
+            if (l.StartsWith("/dir=")) dir = a.Substring(5).Trim('"');
+            if (l.StartsWith("/data=")) data = a.Substring(6).Trim('"');
+        }
         if (un) { Uninstall(silent); return; }
+        if (silent)
+        {
+            // Cài không giao diện: OnTapTCDN-Setup.exe /s [/dir=...] [/data=...]; mã thoát 0 = thành công, 2 = thiếu lối tắt, 1 = lỗi
+            try { Install(dir, data, true, delegate (int p, string m) { }); Environment.ExitCode = Warning == null ? 0 : 2; if (Warning != null) Console.Error.WriteLine(Warning); }
+            catch (Exception ex) { Console.Error.WriteLine(Inner(ex).ToString()); Environment.ExitCode = 1; }
+            return;
+        }
         Application.Run(new InstallForm());
     }
 
@@ -99,9 +116,9 @@ static class Setup
         string exe = Path.Combine(dir, EXE);
         string me = Application.ExecutablePath, un = Path.Combine(dir, "Uninstall.exe");
         if (!string.Equals(Path.GetFullPath(me), Path.GetFullPath(un), StringComparison.OrdinalIgnoreCase)) File.Copy(me, un, true);
-        Shortcut(StartLnk(), exe, dir, "Ôn tập môn Tài chính doanh nghiệp");
-        if (desktop) Shortcut(DesktopLnk(), exe, dir, "Ôn tập môn Tài chính doanh nghiệp");
-        else if (File.Exists(DesktopLnk())) File.Delete(DesktopLnk());
+        Warning = TryShortcut(StartLnk(), exe, dir, "Ôn tập môn Tài chính doanh nghiệp");
+        if (desktop) { string w = TryShortcut(DesktopLnk(), exe, dir, "Ôn tập môn Tài chính doanh nghiệp"); if (w != null) Warning = Warning == null ? w : Warning + "\n" + w; }
+        else { try { if (File.Exists(DesktopLnk())) File.Delete(DesktopLnk()); } catch { } }
 
         progress(96, "Đang đăng ký gỡ cài đặt…");
         using (RegistryKey k = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\" + KEY))
@@ -122,18 +139,62 @@ static class Setup
         progress(100, "Hoàn tất!");
     }
 
+    // Tạo lối tắt bằng IShellLinkW (Unicode). Không dùng WScript.Shell vì nó đổi tên file sang bảng mã ANSI:
+    // các chữ như "ậ", "ệ" thành "?" → không lưu được ("Exception has been thrown by the target of an invocation").
+    [ComImport, Guid("00021401-0000-0000-C000-000000000046")] class CShellLink { }
+
+    [ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown), Guid("000214F9-0000-0000-C000-000000000046")]
+    interface IShellLinkW
+    {
+        void GetPath([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder f, int cch, IntPtr fd, int flags);
+        void GetIDList(out IntPtr ppidl);
+        void SetIDList(IntPtr pidl);
+        void GetDescription([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder s, int cch);
+        void SetDescription([MarshalAs(UnmanagedType.LPWStr)] string s);
+        void GetWorkingDirectory([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder s, int cch);
+        void SetWorkingDirectory([MarshalAs(UnmanagedType.LPWStr)] string s);
+        void GetArguments([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder s, int cch);
+        void SetArguments([MarshalAs(UnmanagedType.LPWStr)] string s);
+        void GetHotkey(out short k);
+        void SetHotkey(short k);
+        void GetShowCmd(out int c);
+        void SetShowCmd(int c);
+        void GetIconLocation([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder s, int cch, out int i);
+        void SetIconLocation([MarshalAs(UnmanagedType.LPWStr)] string s, int i);
+        void SetRelativePath([MarshalAs(UnmanagedType.LPWStr)] string s, int r);
+        void Resolve(IntPtr hwnd, int flags);
+        void SetPath([MarshalAs(UnmanagedType.LPWStr)] string s);
+    }
+
     static void Shortcut(string lnk, string target, string workDir, string desc)
     {
-        Type t = Type.GetTypeFromProgID("WScript.Shell");
-        object sh = Activator.CreateInstance(t);
-        object sc = t.InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, sh, new object[] { lnk });
-        Type st = sc.GetType();
-        st.InvokeMember("TargetPath", BindingFlags.SetProperty, null, sc, new object[] { target });
-        st.InvokeMember("WorkingDirectory", BindingFlags.SetProperty, null, sc, new object[] { workDir });
-        st.InvokeMember("Description", BindingFlags.SetProperty, null, sc, new object[] { desc });
-        st.InvokeMember("IconLocation", BindingFlags.SetProperty, null, sc, new object[] { target + ",0" });
-        st.InvokeMember("Save", BindingFlags.InvokeMethod, null, sc, null);
+        IShellLinkW sl = (IShellLinkW)new CShellLink();
+        try
+        {
+            sl.SetPath(target);
+            sl.SetWorkingDirectory(workDir);
+            sl.SetDescription(desc);
+            sl.SetIconLocation(target, 0);
+            Directory.CreateDirectory(Path.GetDirectoryName(lnk));
+            ((IPersistFile)sl).Save(lnk, true);
+        }
+        finally { Marshal.ReleaseComObject(sl); }
     }
+
+    // Lỗi tạo lối tắt không làm hỏng cả quá trình cài; trả về thông báo để hiện cho người dùng
+    static string TryShortcut(string lnk, string target, string workDir, string desc)
+    {
+        try { Shortcut(lnk, target, workDir, desc); return null; }
+        catch (Exception ex) { return Path.GetFileName(lnk) + ": " + Inner(ex).Message; }
+    }
+
+    public static Exception Inner(Exception ex)
+    {
+        while ((ex is TargetInvocationException || ex is AggregateException) && ex.InnerException != null) ex = ex.InnerException;
+        return ex;
+    }
+
+    public static string Warning;
 
     static void Uninstall(bool silent)
     {
@@ -239,11 +300,13 @@ static class Setup
                     {
                         done = true; bGo.Text = "Xong"; bGo.Enabled = true; lStat.ForeColor = TEAL;
                         lStat.Text = "Đã cài xong! Dữ liệu lưu tại " + data;
+                        if (Warning != null) MessageBox.Show("Ứng dụng đã được cài, nhưng không tạo được lối tắt:\n" + Warning + "\n\nBạn có thể mở trực tiếp:\n" + Path.Combine(dir, EXE), APP, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         if (cRun.Checked) { try { Process.Start(Path.Combine(dir, EXE)); } catch { } Close(); }
                     });
                 }
-                catch (Exception ex)
+                catch (Exception ex0)
                 {
+                    Exception ex = Inner(ex0);
                     BeginInvoke((Action)delegate
                     {
                         lStat.ForeColor = Color.Firebrick; lStat.Text = "Lỗi: " + ex.Message;
@@ -252,7 +315,7 @@ static class Setup
                     });
                 }
             });
-            t.IsBackground = true; t.Start();
+            t.IsBackground = true; t.SetApartmentState(ApartmentState.STA); t.Start();
         }
     }
 }
