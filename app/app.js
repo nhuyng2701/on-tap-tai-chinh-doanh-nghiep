@@ -94,12 +94,27 @@ function md(t) { // markdown tối giản cho câu trả lời của AI (đậm,
   const math = [];
   const keep = (m, html) => { math.push(html); return '\u0002' + (math.length - 1) + '\u0003'; };
   t = String(t)
+    // Khối ``` … ``` (AI hay bọc công thức trong khối mã) → hộp công thức; khối chưa đóng (đang stream) cũng không lộ dấu ```
+    .replace(/(^|\n)[ \t]*```[\w-]*[ \t]*\n?([\s\S]*?)(?:\n[ \t]*```[ \t]*(?=\n|$)|```|$)/g, (m, pre, body) => {
+      const ls = body.split('\n').map(x => x.trim()).filter(Boolean);
+      if (!ls.length) return pre;
+      // Khối chứa văn bản thường (gạch đầu dòng, chữ đậm, câu dài) → chỉ bỏ dấu ```, hiển thị như đoạn văn
+      if (ls.some(x => /^([-*•]|\d+[.)])\s|\*\*|^#/.test(x) || x.length > 140)) return pre + body.replace(/^\n+|\n+$/g, '') + '\n';
+      return pre + keep(m, '<div class="formula mathf">' + ls.map(tex).join('<br>') + '</div>') + '\n';
+    })
     .replace(/\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$/g, (m, a, b) => '\n' + keep(m, '<div class="formula mathf">' + tex(a != null ? a : b) + '</div>') + '\n')
     .replace(/\\\(([\s\S]*?)\\\)/g, (m, a) => keep(m, '<span class="mathi">' + tex(a) + '</span>'))
     .replace(/<br\s*\/?>/gi, '\u0001');
   const lines = esc(t).split('\n'); let out = '', list = '', table = [];
   const fin = h => h.replace(/<p>\s*\u0002(\d+)\u0003\s*<\/p>/g, (m, i) => math[i]).replace(/\u0002(\d+)\u0003/g, (m, i) => math[i]).replace(/\u0001/g, '<br>');
-  const inline = l => l.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<i>$2</i>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  // Công thức viết thường: x^t, (1 + r)^(−t), CF_t, EPS_1 → chỉ số trên/dưới
+  const supsub = l => l
+    .replace(/([\w)\]%])\^\(([^()]{1,24})\)/g, '$1<sup>$2</sup>')
+    .replace(/([\w)\]%])\^\{([^{}]{1,24})\}/g, '$1<sup>$2</sup>')
+    .replace(/([\w)\]%])\^([−-]?[\w.,]{1,8})/g, '$1<sup>$2</sup>')
+    .replace(/([A-Za-zΔ)])_\{([^{}]{1,12})\}/g, '$1<sub>$2</sub>')
+    .replace(/([A-Za-zΔ)])_([A-Za-z0-9]{1,4})(?![\w])/g, '$1<sub>$2</sub>');
+  const inline = l => supsub(l.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<i>$2</i>').replace(/`([^`]+)`/g, '<code>$1</code>'));
   const flushT = () => { if (!table.length) return; const rows = table.filter(r => !/^\|?\s*:?-{2,}/.test(r)).map(r => r.replace(/^\||\|$/g, '').split('|').map(c => inline(c.trim())));
     out += '<div class="tblwrap"><table class="dt">' + rows.map((r, i) => '<tr>' + r.map(c => i ? `<td>${c}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('') + '</table></div>'; table = []; };
   const flushL = () => { if (list) { out += `</${list}>`; list = ''; } };
@@ -317,7 +332,7 @@ function aiBox(el, title) {
     fail(e) { stop.remove(); stat.style.display = 'none'; cancelAnimationFrame(raf); if (pending) txt.innerHTML = md(pending); note.innerHTML = `<div class="err">${esc(e.message)}</div>` + (e.fatal ? '<a class="btn ghost small" href="#/settings">Mở Cài đặt AI</a>' : ''); }
   };
 }
-const TUTOR = 'Bạn là giảng viên môn Tài chính doanh nghiệp (giáo trình Corporate Finance – Ross, Westerfield, Jaffe; ký hiệu như slide của lớp: CF(A) = CF(B) + CF(S), NWC, OCF, NPV, IRR, M&M…). Trả lời bằng tiếng Việt, ngắn gọn, rõ ràng, dùng gạch đầu dòng và trình bày phép tính từng bước. Dùng dấu chấm phân cách hàng nghìn và dấu phẩy thập phân theo kiểu Việt Nam. KHÔNG dùng LaTeX (không \\frac, \\[ \\], $$) và KHÔNG dùng thẻ HTML như <br>; viết công thức bằng văn bản thường trên một dòng, ví dụ: NPV = −1.000 + 400/1,1 + 400/1,1^2 = −305,79.';
+const TUTOR = 'Bạn là giảng viên môn Tài chính doanh nghiệp (giáo trình Corporate Finance – Ross, Westerfield, Jaffe; ký hiệu như slide của lớp: CF(A) = CF(B) + CF(S), NWC, OCF, NPV, IRR, M&M…). Trả lời bằng tiếng Việt, ngắn gọn, rõ ràng, dùng gạch đầu dòng và trình bày phép tính từng bước. Dùng dấu chấm phân cách hàng nghìn và dấu phẩy thập phân theo kiểu Việt Nam. KHÔNG dùng LaTeX (không \\frac, \\[ \\], $$), KHÔNG bọc công thức trong khối mã ``` hay dấu ` và KHÔNG dùng thẻ HTML như <br>; viết công thức bằng văn bản thường trên một dòng, ví dụ: NPV = −1.000 + 400/1,1 + 400/1,1^2 = −305,79.';
 
 /* ---------- Thanh điều hướng ---------- */
 function renderNav() {

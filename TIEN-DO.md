@@ -28,3 +28,4 @@ Ghi lại để tiếp tục nếu phiên làm việc bị gián đoạn (hết 
 - [x] v1.1.9: Ch.3 đổi tên mục 2 thành "Tỷ số khả năng thanh toán ngắn hạn (thanh khoản)", viết lại công thức EFN theo cách của lớp + ví dụ.
 - [x] v1.1 (bản mới nhất, thay cho v1.1.9): Ch.15 công thức bầu HĐQT theo ký hiệu lớp (S, N, M): S × N/(M + 1) + 1, %X = 50% × S + 1, %X = N/(M + 1); +3 câu (491 câu). Chỉ giữ release v1.1.
 - [x] Sửa bộ cài v1.1: lỗi "Exception has been thrown by the target of an invocation" do WScript.Shell không lưu được lối tắt có chữ tiếng Việt (ậ, ệ → ?). Chuyển sang IShellLinkW (Unicode); lỗi lối tắt chỉ cảnh báo; thêm cài im lặng /s [/dir=] [/data=]. Đã thử cài/gỡ trên máy.
+- [x] v1.1 (cập nhật): AI giải thích – khối ``` được hiển thị thành hộp công thức (khối chứa văn bản thường thì chỉ bỏ dấu ```), x^t, (1 + r)^(−t), CF_t thành chỉ số trên/dưới; nhắc AI không dùng khối mã. Bộ đệm PWA tcdn-v1.1-r2.
