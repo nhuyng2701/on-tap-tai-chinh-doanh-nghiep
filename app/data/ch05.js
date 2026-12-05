@@ -20,7 +20,27 @@ CHAPTERS.push({
     { h: 'Chỉ số sinh lợi (Profitability index – PI)', html: `${F('PI = {PV dòng tiền tương lai}/{Vốn đầu tư ban đầu} = 1 + {NPV}/{C<sub>0</sub>}')}
       <ul><li>Dự án độc lập: chấp nhận khi PI &gt; 1 (tương đương NPV &gt; 0).</li><li>Dự án loại trừ nhau: PI có thể sai do vấn đề quy mô → dùng NPV hoặc PI tăng thêm.</li>
       <li><b>Phân bổ vốn có giới hạn (capital rationing):</b> xếp hạng theo PI và chọn tổ hợp dự án có <b>tổng NPV lớn nhất</b> trong ngân sách cho phép.</li></ul>` },
-    { h: 'Các tiêu chuẩn khác và so sánh', html: `${T(['Tiêu chuẩn', 'Giá trị thời gian của tiền', 'Toàn bộ dòng tiền', 'Ghi chú'], [
+    { h: 'Dự án loại trừ lẫn nhau: vì sao NPV, IRR, PI, PP chọn khác nhau?', html: `<p>Với hai dự án <b>loại trừ lẫn nhau</b> (chỉ được chọn một), tính cả bốn tiêu chí cho từng dự án, cùng tỷ suất chiết khấu r:</p>
+      ${F('NPV<sub>A</sub> = −C<sub>0,A</sub> + Σ {C<sub>t,A</sub>}/{(1 + r)<sup>t</sup>};  NPV<sub>B</sub> = −C<sub>0,B</sub> + Σ {C<sub>t,B</sub>}/{(1 + r)<sup>t</sup>},  chọn dự án có NPV lớn hơn (và &gt; 0)')}
+      ${F('IRR: 0 = −C<sub>0</sub> + Σ {C<sub>t</sub>}/{(1 + IRR)<sup>t</sup>},  giải riêng cho A và cho B (thử – sai hoặc máy tính tài chính)')}
+      ${F('PI = {PV dòng tiền vào}/{C<sub>0</sub>} = 1 + {NPV}/{C<sub>0</sub>},  tính riêng cho A và B')}
+      ${F('PP = Số năm trước khi hoàn vốn + {Phần vốn chưa thu hồi}/{Dòng tiền năm hoàn vốn},  tính riêng cho A và B')}
+      <p><b>Công thức để xử lý mâu thuẫn</b> – dùng dòng tiền chênh lệch ΔC<sub>t</sub> = C<sub>t,B</sub> − C<sub>t,A</sub> (dự án lớn trừ dự án nhỏ):</p>
+      ${F('IRR tăng thêm: 0 = Σ {ΔC<sub>t</sub>}/{(1 + IRR<sub>Δ</sub>)<sup>t</sup>},  IRR<sub>Δ</sub> &gt; r → chọn dự án lớn (B); IRR<sub>Δ</sub> &lt; r → chọn dự án nhỏ (A)')}
+      ${F('PI tăng thêm = {PV(ΔC<sub>t</sub>, t ≥ 1)}/{ΔC<sub>0</sub>},  PI<sub>Δ</sub> &gt; 1 → chọn dự án lớn')}
+      ${F('Tỷ suất giao nhau (crossover rate): NPV<sub>A</sub>(r*) = NPV<sub>B</sub>(r*),  r* chính là IRR tăng thêm')}
+      <h4>Ví dụ (r = 10%)</h4>
+      ${T(['Năm', '0', '1', '2', '3'], [['Dự án A (nhỏ, thu tiền sớm)', '−10.000', '6.000', '5.000', '3.000'], ['Dự án B (lớn, thu tiền muộn)', '−25.000', '6.000', '10.000', '20.000'], ['Chênh lệch B − A', '−15.000', '0', '5.000', '17.000']])}
+      ${T(['Tiêu chí', 'Dự án A', 'Dự án B', 'Chọn theo tiêu chí'], [['NPV (10%)', '1.840,72', '3.745,30', '<b>B</b>'], ['IRR', '21,48%', '16,84%', 'A'], ['PI', '1,18', '1,15', 'A'], ['PP (năm)', '1,80', '2,45', 'A'], ['IRR tăng thêm (B − A)', '14,88% &gt; 10%', '', '<b>B</b>'], ['PI tăng thêm', '16.904,58/15.000 = 1,13 &gt; 1', '', '<b>B</b>']])}
+      <p>Cách tính PP: A thu 6.000 năm 1, còn thiếu 4.000 → 1 + 4.000/5.000 = 1,80 năm. B thu 16.000 sau 2 năm, còn thiếu 9.000 → 2 + 9.000/20.000 = 2,45 năm.</p>
+      <h4>Vì sao các tiêu chí chọn khác nhau?</h4>
+      <ul><li><b>Vấn đề quy mô (IRR, PI):</b> IRR (%) và PI (giá trị trên mỗi đồng vốn) là thước đo <b>tương đối</b>; NPV là số tiền <b>tuyệt đối</b> tăng thêm cho cổ đông. A sinh lợi cao hơn trên mỗi đồng nhưng chỉ dùng 10.000; B dùng 25.000 và tạo ra nhiều giá trị hơn (3.745 &gt; 1.841). Cổ đông nhận được đồng tiền, không nhận tỷ lệ phần trăm → chọn theo NPV.</li>
+      <li><b>Vấn đề thời điểm dòng tiền (IRR):</b> A thu tiền sớm, B thu phần lớn ở năm 3. Khi r tăng, dòng tiền xa bị chiết khấu mạnh hơn nên NPV của B giảm nhanh hơn. Dưới tỷ suất giao nhau 14,88%, B có NPV lớn hơn; trên 14,88%, A lớn hơn (ví dụ r = 18%: NPV<sub>A</sub> = 501,56; NPV<sub>B</sub> = −560,79). IRR còn ngầm giả định tái đầu tư dòng tiền ở chính IRR (21,48%), kém thực tế hơn giả định tái đầu tư ở r của NPV.</li>
+      <li><b>Thời gian hoàn vốn (PP):</b> chỉ đo tốc độ thu hồi vốn, bỏ qua giá trị thời gian của tiền và <b>bỏ qua dòng tiền sau mốc hoàn vốn</b> (khoản 20.000 năm 3 của B) → luôn thiên về dự án thu tiền nhanh như A.</li>
+      <li><b>PI:</b> phù hợp khi <b>vốn bị giới hạn</b> (xếp hạng hiệu quả mỗi đồng vốn), nhưng với dự án loại trừ nhau cũng mắc vấn đề quy mô như IRR.</li></ul>
+      ${T(['r', '0%', '5%', '10%', '15%', '20%'], [['NPV A', '4.000', '2.841', '1.841', '971', '208'], ['NPV B', '11.000', '7.061', '3.745', '929', '−1.481']], 'Hồ sơ NPV (làm tròn) – hai đường cắt nhau tại r* ≈ 14,88%')}
+      <p class="tip"><b>Kết luận khi đi thi:</b> với dự án loại trừ lẫn nhau, luôn chọn theo <b>NPV</b>. Nếu đề hỏi IRR, dùng <b>IRR tăng thêm</b> (lớn trừ nhỏ): IRR<sub>Δ</sub> &gt; r → chọn dự án lớn – kết quả sẽ trùng với NPV. Mâu thuẫn chỉ xảy ra khi r nhỏ hơn tỷ suất giao nhau.</p>` },
+    { h: 'Các tiêu chuẩn khác và so sánh', html:`${T(['Tiêu chuẩn', 'Giá trị thời gian của tiền', 'Toàn bộ dòng tiền', 'Ghi chú'], [
       ['NPV', 'Có', 'Có', 'Tiêu chuẩn tốt nhất'], ['Thời gian hoàn vốn (PP)', 'Không', 'Không', 'Mốc chủ quan'], ['Hoàn vốn có chiết khấu', 'Có', 'Không', ''], ['Tỷ suất sinh lợi kế toán bình quân (AAR)', 'Không', 'Dùng lợi nhuận kế toán', 'AAR = LN ròng bình quân / Giá trị sổ sách bình quân'], ['IRR', 'Có', 'Có', 'Lỗi với dự án loại trừ, dòng tiền đổi dấu'], ['PI', 'Có', 'Có', 'Hữu ích khi giới hạn vốn']])}
       <p><b>MIRR</b> (IRR điều chỉnh): chiết khấu dòng tiền âm về hiện tại hoặc ghép lãi dòng tiền dương về cuối kỳ rồi tính IRR – chỉ cho một nghiệm.</p>
       <p><b>Dự án loại trừ lẫn nhau</b>: chấp nhận dự án này thì không thể thực hiện dự án kia (ví dụ cùng dùng một nhà xưởng). <b>Dự án độc lập</b>: quyết định với dự án này không ảnh hưởng đến dự án khác.</p>` }
@@ -29,6 +49,7 @@ CHAPTERS.push({
     brc: `<b>Bài 11 – Bahamas Recreation Corp.</b> (tỷ suất sinh lợi yêu cầu 14%)${T(['Năm', 'Câu cá nước sâu', 'Tàu ngầm du lịch mới'], [['0', '−$875.000', '−$1.650.000'], ['1', '330.000', '890.000'], ['2', '480.000', '730.000'], ['3', '440.000', '590.000']])}`,
     hanmi: `<b>Bài 15 – Hanmi Group</b> (triệu $, tỷ suất chiết khấu 10%, ngân sách $43 triệu, dự án độc lập)${T(['Năm', 'CDMA', 'G4', 'Wi-Fi'], [['0', '−18', '−25', '−43'], ['1', '23', '21', '39'], ['2', '16', '51', '66'], ['3', '6', '41', '42']])}`,
     nagano: `<b>Bài 19 – Nagano Golf</b> (tỷ suất chiết khấu 15%, hai dự án loại trừ nhau)${T(['Năm', 'NP-30 (Dự án A)', 'NX-20 (Dự án B)'], [['0', '−$675.000', '−$430.000'], ['1', '224.000', '125.000'], ['2', '224.000', '137.500'], ['3', '224.000', '151.250'], ['4', '224.000', '166.375'], ['5', '224.000', '183.013']])}`,
+    loaitru: `<b>Ví dụ lý thuyết – hai dự án loại trừ nhau A và B</b> (r = 10%)${T(['Năm', '0', '1', '2', '3'], [['A', '−10.000', '6.000', '5.000', '3.000'], ['B', '−25.000', '6.000', '10.000', '20.000']])}`,
     xy: `<b>Công ty B</b> – hai dự án X, Y loại trừ nhau, lãi suất chiết khấu 10%${T(['Năm', '0', '1', '2', '3'], [['X', '−$1.700.000', '1.100.000', '900.000', '750.000'], ['Y', '−$750.000', '375.000', '600.000', '390.000']])}`
   },
   quiz: [

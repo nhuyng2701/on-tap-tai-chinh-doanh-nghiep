@@ -364,6 +364,7 @@ const ART = (() => {
     ch3: () => bars(64, 32, 120, 96) + pie(232, 80, 36) + check(286, 40, 15),
     ch4: () => clock(116, 82, 46) + coins(206, 140, 5) + coins(248, 140, 3) + line(232, 24, 84, 56),
     ch5: () => line(62, 30, 140, 90) + doc(220, 30, 80, 104) + check(296, 40, 15),
+    ch13: () => scale(70, 30, 96) + line(196, 34, 120, 84) + coins(300, 150, 3),
     ch15: () => pillars(70, 30, 96) + doc(190, 28, 84, 108, G) + coins(296, 140, 4),
     ch16: () => scale(78, 30, 96) + bars(202, 36, 110, 92),
     ch19: () => coins(96, 140, 6) + coins(140, 140, 4) + pie(222, 82, 36) + doc(270, 40, 50, 70, G),
@@ -401,7 +402,7 @@ function viewHome() {
   main.innerHTML = `<div class="homebg"><div class="wrap" style="padding-bottom:0">${tip}
   <section class="hero2"><div>
     <h1>Chinh phục<br><span>Tài chính doanh nghiệp</span></h1>
-    <p>Ôn tập theo lộ trình 10 chương: lý thuyết tóm tắt, slide bài giảng đọc ngay cả khi không có mạng, ${totalQ} câu trắc nghiệm chấm điểm tức thì và AI giải thích từng bước.</p>
+    <p>Ôn tập theo lộ trình ${CHAPTERS.length} chương: lý thuyết tóm tắt, slide bài giảng đọc ngay cả khi không có mạng, ${totalQ} câu trắc nghiệm chấm điểm tức thì và AI giải thích từng bước.</p>
     <div class="row"><a class="btn big" href="#/ch/${lastC ? lastC.id : CH[0].id}">${lastC ? 'Học tiếp ' + esc(chLabel(lastC)) : 'Bắt đầu học'}</a><a class="btn ghost big" href="#/exam">Luyện đề tổng hợp</a></div>
   </div><div class="art">${ART.hero()}</div></section></div></div>
   <div class="wrap" style="padding-top:26px;padding-bottom:0"><div class="stats">
@@ -754,7 +755,7 @@ function viewAbout() {
   main.innerHTML = `<div class="wrap"><div class="crumb">Giới thiệu</div><h2 class="title">Ôn tập Tài chính doanh nghiệp</h2><p class="subtitle">Ứng dụng ôn tập môn Tài chính doanh nghiệp theo slide bài giảng và giáo trình Corporate Finance (Ross – Westerfield – Jaffe).</p>
   <div class="card"><h3>Tác giả</h3><p>Thực hiện bởi <a href="https://github.com/nhuyng2701" target="_blank" rel="noopener"><b>@nhuyng2701</b></a>. Mã nguồn: <a href="https://github.com/nhuyng2701/on-tap-tai-chinh-doanh-nghiep" target="_blank" rel="noopener">github.com/nhuyng2701/on-tap-tai-chinh-doanh-nghiep</a>.</p>
   <p>Phiên bản ${esc(window.APP_VERSION || '')} · ${IS_DESKTOP ? 'Bản Windows' : 'Bản web (PWA)'}${info && info.dataDir ? ` · Dữ liệu lưu tại <b>${esc(info.dataDir)}</b>` : ''}</p></div>
-  <div class="card"><h3>Nội dung</h3><ul><li>10 chương: 1, 2, 3, 4, 5, 15, 16, 19, 26, 28.</li><li>Câu hỏi trắc nghiệm gồm câu quiz trên lớp (đã bỏ câu trùng), bài tập cuối chương chuyển thành trắc nghiệm với bảng số liệu như đề gốc, và câu tự luyện cùng dạng.</li><li>Phần lý thuyết là bản tóm tắt; hãy đối chiếu với slide bài giảng khi ôn thi.</li></ul></div>
+  <div class="card"><h3>Nội dung</h3><ul><li>11 chương: 1, 2, 3, 4, 5, 13, 15, 16, 19, 26, 28 (chương 13 không có slide, lý thuyết tự biên soạn).</li><li>Câu hỏi trắc nghiệm gồm câu quiz trên lớp (đã bỏ câu trùng), bài tập cuối chương chuyển thành trắc nghiệm với bảng số liệu như đề gốc, và câu tự luyện cùng dạng.</li><li>Phần lý thuyết là bản tóm tắt; hãy đối chiếu với slide bài giảng khi ôn thi.</li></ul></div>
   <div class="card"><h3>Dùng trên iPhone / iPad</h3><p>Mở trang web bằng Safari → nút Chia sẻ → <b>Thêm vào Màn hình chính</b>. Sau lần mở đầu, lý thuyết và trắc nghiệm dùng được khi không có mạng; vào “Tài liệu” bấm “Lưu tất cả slide” để đọc slide ngoại tuyến.</p></div></div>`;
 }
 
